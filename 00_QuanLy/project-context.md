@@ -1,6 +1,5 @@
 ﻿# DentaCare – Ngữ cảnh nghiệp vụ
 
-> Các nội dung về vai trò, trạng thái và quy tắc chưa được nhóm thống nhất là **đề xuất**, không phải yêu cầu đã chốt.
 
 ## Doanh nghiệp
 
@@ -29,7 +28,7 @@ DentaCare là phòng khám nha khoa có 4 bác sĩ; khách hiện đặt lịch 
 
 ## Trạng thái lịch hẹn
 
-Chờ xác nhận → Đã xác nhận → Hoàn thành; lịch cũng có thể kết thúc ở trạng thái Đã hủy hoặc Không đến. Trạng thái điều trị và thanh toán được quản lý riêng.
+Chờ xác nhận → Đã xác nhận → Đang khám → Hoàn thành; lịch cũng có thể kết thúc ở trạng thái Đã hủy hoặc Vắng mặt. Trạng thái điều trị và thanh toán được quản lý riêng.
 
 ## Quy tắc nghiệp vụ
 
@@ -43,7 +42,7 @@ Chờ xác nhận → Đã xác nhận → Hoàn thành; lịch cũng có thể 
 
 ## Công nghệ
 
-Next.js 15 (App Router, TypeScript), Prisma 6, SQLite (local) / Postgres (deploy), Zod, jose (JWT), Vitest.
+Next.js 15 (App Router, TypeScript), Prisma 6, Postgres , Zod, jose (JWT), Vitest, Nodemailer.
 
 ## Quy ước
 
