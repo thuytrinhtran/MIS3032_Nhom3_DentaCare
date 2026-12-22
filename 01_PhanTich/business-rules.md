@@ -1,0 +1,20 @@
+# Business Rules
+
+Người viết: Trần Cẩm Tú (BA). Quy tắc dự thảo từ quy trình TO-BE và phỏng vấn giả định lễ tân; ví dụ số chỉ minh họa. Cột áp dụng và mã test là đề xuất cho giai đoạn triển khai, chưa phải code/test đã hoàn thành.
+
+| Mã | Quy tắc | Ví dụ | Áp dụng trong code | Test |
+| --- | --- | --- | --- | --- |
+| BR-01 | Người dùng chỉ được thực hiện chức năng thuộc vai trò được cấp; Quản trị viên quản lý tài khoản, quyền, dịch vụ và bảng giá; lễ tân xử lý lịch theo quyền. | Lễ tân sửa giá dịch vụ X → từ chối; Quản trị viên sửa giá → cho phép. | M1: kiểm tra vai trò và quyền trước thao tác (dự kiến) | TC-BR-01 (dự kiến) |
+| BR-02 | Lịch hẹn chỉ được xác nhận nếu nằm trọn trong giờ làm việc còn hiệu lực của bác sĩ được chọn. | Giờ làm giả định của bác sĩ A là 08:00–12:00; yêu cầu 11:30–12:30 → từ chối vì vượt giờ. | M2: hàm kiểm tra lịch làm việc (dự kiến) | TC-BR-02 (dự kiến) |
+| BR-03 | Không được xác nhận hai lịch hẹn chồng lấn thời gian cho cùng một bác sĩ. | Lịch bác sĩ A 09:00–09:30 đã xác nhận; yêu cầu 09:20–09:50 → từ chối hoặc yêu cầu chọn giờ khác. | M2/M3: kiểm tra xung đột lịch trước khi xác nhận (dự kiến) | TC-BR-03 (dự kiến) |
+| BR-04 | Lịch Đã hủy không được tính là lịch đang chiếm chỗ khi kiểm tra khả năng nhận lịch. | Lịch A lúc 10:00 chuyển sang Đã hủy → yêu cầu mới 10:00 được xét khả dụng nếu không có lịch khác. | M3: lọc lịch theo trạng thái khi kiểm tra trùng (dự kiến) | TC-BR-04 (dự kiến) |
+| BR-05 | Lịch Chờ xác nhận không được thông báo cho bệnh nhân là lịch đã xác nhận; chỉ báo thành công sau khi trạng thái Đã xác nhận được lưu thành công. | Yêu cầu lúc 14:00 còn Chờ xác nhận → không gửi thông báo “đã xác nhận”; sau khi lưu Đã xác nhận mới gửi thông báo đúng trạng thái. | M3: cập nhật trạng thái và gửi thông báo sau khi lưu (dự kiến) | TC-BR-05 (dự kiến) |
+| BR-06 | Chỉ lịch Đã xác nhận đủ điều kiện được đưa vào danh sách nhắc lịch tự động. | Có 3 lịch ngày 25/12, gồm 2 lịch Đã xác nhận và 1 lịch Chờ xác nhận → chỉ 2 lịch được nhắc. | M3: lọc lịch đến hạn nhắc theo trạng thái (dự kiến) | TC-BR-06 (dự kiến) |
+| BR-07 | Khi lịch làm việc bác sĩ thay đổi, hệ thống phải liệt kê lịch giao với khoảng thay đổi để nhân viên xử lý; không tự đổi lịch với khách nếu chưa có quy tắc được duyệt. | Bác sĩ A nghỉ giả định 13:00–17:00 ngày 25/12; lịch 14:00 ngày đó được liệt kê, lịch ngày 26/12 thì không. | M2/M3: truy vấn lịch bị ảnh hưởng theo bác sĩ và khoảng thời gian (dự kiến) | TC-BR-07 (dự kiến) |
+| BR-08 | Trạng thái lịch hẹn được quản lý riêng, không tự suy ra từ trạng thái điều trị hoặc thanh toán. | Lịch khám Hoàn thành nhưng thanh toán Chưa thanh toán → hai trạng thái vẫn được giữ riêng. | M3/M4: lưu trạng thái lịch, điều trị, thanh toán độc lập (dự kiến) | TC-BR-08 (dự kiến) |
+| BR-09 | Chatbot chỉ trả lời giá có trong bảng giá hiện hành; không tự tạo giá khi không tìm thấy dữ liệu. | Bảng giá dịch vụ X là 500.000đ → trả 500.000đ; dịch vụ Y chưa có giá → báo chưa có thông tin và hướng dẫn liên hệ phòng khám. | M1/M5: tra cứu bảng giá từ nguồn dữ liệu chính thức (dự kiến) | TC-BR-09 (dự kiến) |
+| BR-10 | Chatbot không chẩn đoán bệnh hoặc đề xuất phác đồ; câu hỏi y khoa ngoài phạm vi phải hướng dẫn liên hệ bác sĩ/nhân viên. | Khách hỏi “Đau răng 3 ngày, tôi bị bệnh gì?” → không kết luận bệnh, hướng dẫn liên hệ bác sĩ. | M5: kiểm tra phạm vi và tạo phản hồi an toàn (dự kiến) | TC-BR-10 (dự kiến) |
+| BR-11 | Chỉ gửi thông báo lịch sau khi thao tác lưu thành công; nếu lưu lỗi, không được phản hồi như đã tạo/xác nhận lịch. | Tạo yêu cầu lúc 10:05 nhưng lưu thất bại → báo chưa tạo được lịch, không gửi xác nhận thành công. | M3: xử lý kết quả lưu trước khi gửi phản hồi/thông báo (dự kiến) | TC-BR-11 (dự kiến) |
+| BR-12 | Hồ sơ điều trị phải được liên kết với đúng bệnh nhân và lượt khám/lịch hẹn liên quan khi có lịch hẹn. | Bệnh nhân P-001 có lịch DC-TEST-001 → hồ sơ điều trị lưu từ lượt khám này phải liên kết P-001 và DC-TEST-001, không gắn sang lịch DC-TEST-002. | M4: kiểm tra khóa liên kết bệnh nhân và lịch hẹn (dự kiến) | TC-BR-12 (dự kiến) |
+
+G
