@@ -1,6 +1,6 @@
 # Quy trình AS-IS và TO-BE
 
-Người viết: Trần Cẩm Tú (BA). Nguồn: phỏng vấn thử với AI đóng vai nhân viên lễ tân DentaCare - Phòng khám nha khoa  (xem `06_AI_Log_Tu.md`), xác nhận lại với chủ phòng khám ngày 22/12/2026.
+Người viết: Trần Cẩm Tú (BA). Nguồn: phỏng vấn thử với AI đóng vai nhân viên lễ tân DentaCare. (xem `06_AI_Log_Tú.md`), xác nhận lại với chủ ngày 22/12/2026.
 
 ## AS-IS – Quy trình hiện tại (đặt lịch qua điện thoại)
 
@@ -23,7 +23,7 @@ flowchart LR
 
 | Bước | Vấn đề | Hậu quả |
 | --- | --- | --- |
-| B, C | Không có màn hình lịch chung trực quan; lễ tân dò qua nhiều ghi chú và có thể nhầm trạng thái Chờ xác nhận, Đã hủy hoặc Không đến. | Mất thời gian khi cuộc gọi dồn dập, có nguy cơ hiểu sai khung giờ còn trống. |
+| B, C | Không có màn hình lịch chung trực quan; lễ tân dò qua nhiều ghi chú và có thể nhầm trạng thái Chờ xác nhận, Đã hủy hoặc Vắng mặt (khách không đến). | Mất thời gian khi cuộc gọi dồn dập, có nguy cơ hiểu sai khung giờ còn trống. |
 | G, H | Xác nhận và nhắc lịch được thực hiện thủ công khi lễ tân rảnh. | Dễ bỏ sót nhắc lịch; khách quên hẹn hoặc Không đến. |
 | L, M | Lễ tân phải dò bảng giá mỗi khi khách hỏi; giá có thể thay đổi khi dịch vụ được cập nhật. | Có nguy cơ báo giá cũ; dự thảo Charter ước lượng 8–12 cuộc gọi hỏi giá/ngày, cần xác nhận. |
 | N, O | Khi bác sĩ đổi lịch/nghỉ đột xuất, lễ tân phải rà từng lịch và gọi khách. | Tốn công, có nguy cơ bỏ sót khách bị ảnh hưởng. |

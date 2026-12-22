@@ -19,18 +19,18 @@ Số liệu ngày, giờ, lịch, giá và tài khoản trong Acceptance Criteri
 **US-M1-03.** Là Quản trị viên, tôi muốn cập nhật dịch vụ và bảng giá để nhân viên và bệnh nhân tra cứu giá hiện hành.
 
 - **AC1:** Given Quản trị viên có quyền quản lý bảng giá, When cập nhật dịch vụ “Khám tổng quát” từ giá giả lập 200.000đ lên 250.000đ và lưu thành công, Then bảng giá hiện hành hiển thị 250.000đ (BR-01).
-- **AC2:** Given dịch vụ “Chụp X-quang” chưa có giá trong bảng giá, When bệnh nhân hỏi chatbot giá dịch vụ đó, Then chatbot không tự đưa ra con số và hướng dẫn liên hệ phòng khám (BR-09).
+- **AC2:** Given tài khoản Lễ tân không có quyền sửa bảng giá, When tài khoản đó gửi yêu cầu đổi giá dịch vụ “Khám tổng quát” từ 200.000đ thành 250.000đ, Then hệ thống từ chối và giá vẫn là 200.000đ (BR-01).
 
 ## M2 – Quản lý bác sĩ và lịch làm việc (Trần Cẩm Tú)
 
 **US-M2-01.** Là lễ tân, tôi muốn xem lịch làm việc và lịch hẹn của cả 4 bác sĩ trên một màn hình để nhanh chóng tìm khung giờ phù hợp cho bệnh nhân.
 
-- **AC1:** Given hệ thống có 4 bác sĩ và mỗi bác sĩ có lịch làm việc ngày 25/12/2026, When lễ tân mở màn hình lịch ngày đó, Then hệ thống hiển thị đủ 4 bác sĩ cùng khung giờ và lịch hẹn của từng người.
-- **AC2:** Given bác sĩ A có lịch giả lập 09:00–09:30 ở trạng thái Đã xác nhận và lịch 10:00 ở trạng thái Đã hủy, When lễ tân xem lịch bác sĩ A, Then hai trạng thái được hiển thị riêng và lịch Đã hủy không được tính là lịch đang chiếm chỗ (BR-04).
+- **AC1:** Given hệ thống có 4 bác sĩ và mỗi người có lịch ngày 25/12/2026, When lễ tân mở màn hình lịch ngày đó, Then hệ thống hiển thị đủ 4 bác sĩ cùng khung giờ và lịch hẹn của từng người.
+- **AC2:** Given lịch giả lập của bác sĩ A lần lượt có các trạng thái Chờ xác nhận, Đã xác nhận, Đang khám, Hoàn thành, Đã hủy và Vắng mặt, When lễ tân mở lịch ngày 25/12/2026, Then cả 6 lịch hiển thị đúng trạng thái; lịch Đã hủy không được tính là lịch đang chiếm chỗ (BR-04).
 
 **US-M2-02.** Là người được phân quyền, tôi muốn cập nhật hồ sơ bác sĩ và thiết lập giờ làm việc/ngày nghỉ để thông tin bác sĩ và lịch nhận khám luôn chính xác.
 
-- **AC1:** Given hồ sơ giả lập của bác sĩ A đang có tên hiển thị “BS A”, When người dùng có quyền sửa hồ sơ đổi tên hiển thị thành “BS An” và lưu, Then mở lại hồ sơ vẫn hiển thị “BS An”.
+- **AC1:** Given danh sách kiểm thử có 3 hồ sơ bác sĩ, When người dùng có quyền tạo hồ sơ “BS A” rồi cập nhật tên hiển thị thành “BS An”, Then danh sách có đúng 4 hồ sơ và hồ sơ mới lưu tên “BS An”.
 - **AC2:** Given người dùng có quyền quản lý lịch bác sĩ A, When lưu lịch giả lập ngày 25/12/2026 từ 08:00 đến 12:00, Then hệ thống lưu đúng ngày và hai mốc giờ; yêu cầu 11:30–12:30 không được xác nhận vì vượt giờ làm (BR-02).
 - **AC3:** Given người dùng không có quyền cập nhật lịch bác sĩ, When gửi yêu cầu đổi giờ làm việc của bác sĩ A, Then hệ thống từ chối thao tác và lịch hiện tại không thay đổi (BR-01).
 
@@ -48,8 +48,9 @@ Số liệu ngày, giờ, lịch, giá và tài khoản trong Acceptance Criteri
 
 **US-M3-02.** Là lễ tân, tôi muốn xác nhận lịch và thông báo đúng trạng thái cho bệnh nhân để tránh hiểu nhầm.
 
-- **AC1:** Given một yêu cầu đang Chờ xác nhận, When lễ tân xác nhận và hệ thống lưu thành công, Then trạng thái chuyển thành Đã xác nhận và thông báo phản ánh đúng trạng thái mới (BR-05, BR-11).
-- **AC2:** Given thao tác lưu xác nhận bị lỗi, When lễ tân xác nhận lịch, Then lịch không được hiển thị là Đã xác nhận và bệnh nhân không nhận thông báo xác nhận thành công (BR-11).
+- **AC1:** Given lịch DC-TEST-001 đã xác nhận lúc 09:00–09:30 ngày 25/12/2026, When lễ tân đổi lịch sang 10:00–10:30 và lưu thành công, Then lịch hiển thị ở giờ mới và khung 09:00 được giải phóng nếu không có lịch khác (BR-03).
+- **AC2:** Given lịch DC-TEST-002 đang Đã xác nhận lúc 11:00–11:30, When lễ tân hủy lịch và lưu thành công, Then trạng thái thành Đã hủy và lịch không còn chiếm khung giờ (BR-04).
+- **AC3:** Given một yêu cầu đang Chờ xác nhận, When lễ tân xác nhận và hệ thống lưu thành công, Then trạng thái chuyển thành Đã xác nhận và thông báo phản ánh đúng trạng thái mới; nếu lưu thất bại thì không gửi thông báo thành công (BR-05, BR-11).
 
 **US-M3-03.** Là bệnh nhân, tôi muốn nhận nhắc lịch cho lịch đã xác nhận để hạn chế quên buổi khám.
 

@@ -25,8 +25,8 @@ Người viết: Trần Cẩm Tú (BA). Phiên bản 0.1 – 22/12/2026. Các m�
 | Mã | Yêu cầu | Cách kiểm tra |
 | --- | --- | --- |
 | NFR-01 | Màn hình lịch bác sĩ và lịch hẹn phản hồi đủ nhanh để lễ tân tra cứu trong lúc tiếp nhận khách | Thử tải lịch 4 bác sĩ trên máy tính quầy/tablet (≥ 20 lần); ghi nhận thời gian phản hồi và đối chiếu ngưỡng nhóm chốt. |
-| NFR-02 | Luồng gửi yêu cầu đặt lịch dễ thao tác và không quá 3 thao tác chính theo mục tiêu trong Project Charter | Thử luồng gửi yêu cầu đặt lịch trên máy tính và điện thoại; đếm số thao tác chính từ đầu đến cuối theo quy ước nhóm. |
-| NFR-03 | Giao diện tiếng Việt có dấu và trạng thái lịch được trình bày rõ ràng | Rà soát giao diện trên máy tính quầy và điệnXem design-system.md và rà soát màn hình M2/M3; đối chiếu tiếng Việt có dấu và tên trạng thái với project-context.md |
+| NFR-02 | Tạo một lịch hẹn trong tối đa 2 phút và không quá 3 thao tác chính theo các mục tiêu trong Project Charter | Thử luồng đặt lịch trên thiết bị đại diện; đo thời gian từ lúc bắt đầu nhập đến khi gửi yêu cầu và đếm thao tác chính; đạt khi ≤2 phút và ≤3 thao tác. |
+| NFR-03 | Giao diện tiếng Việt có dấu và trạng thái lịch được trình bày rõ ràng | Xem design-system.md và rà soát màn hình M2/M3; đối chiếu tiếng Việt có dấu và tên trạng thái với project-context.md. |
 | NFR-04 | Chức năng và dữ liệu được bảo vệ theo quyền người dùng; lễ tân không sửa tài khoản, quyền, dịch vụ hoặc bảng giá nếu không được cấp quyền | Chạy test phân quyền (API + UI) bằng tài khoản Quản trị viên, Lễ tân, Bác sĩ; thao tác trái quyền trả lỗi từ chối |
 | NFR-05 | Môi trường phát triển/kiểm thử chỉ dùng dữ liệu giả lập và không lưu thông tin bệnh nhân thật, mật khẩu thuần hoặc API key trong repository | Kiểm tra .gitignore, .env.example, dữ liệu seed/test và lịch sử commit trước khi nộp BC2. |
 | NFR-06 | Khi lưu lịch thất bại, hệ thống báo lỗi rõ ràng và không hiển thị lịch như đã tạo hoặc xác nhận thành công | API test mô phỏng lỗi lưu; kiểm tra lịch không bị tạo/xác nhận và phản hồi { "loi": "<tiếng Việt>" }, không lộ stack trace. |
