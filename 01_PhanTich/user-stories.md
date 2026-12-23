@@ -1,30 +1,38 @@
 # User Stories
 
-## M1 – Đăng nhập, người dùng, phân quyền, dịch vụ và bảng giá (Trần Thị Trùy Trinh)
+## M1 – Đăng nhập, người dùng, phân quyền, dịch vụ và bảng giá (Trinh)
 
-**US-M1-01.** Là người dùng có tài khoản, tôi muốn đăng nhập để sử dụng các chức năng theo quyền được cấp.
-- AC1: Given tài khoản đang hoạt động, When nhập đúng tên đăng nhập và mật khẩu, Then đăng nhập thành công và chuyển đến giao diện phù hợp với vai trò (REQ-01).
-- AC2: Given đang ở màn hình đăng nhập, When bỏ trống tên đăng nhập hoặc mật khẩu, Then báo yêu cầu nhập đầy đủ thông tin và không cho đăng nhập.
-- AC3: Given nhập sai tên đăng nhập hoặc mật khẩu, When bấm Đăng nhập, Then hiện "Tên đăng nhập hoặc mật khẩu không chính xác" và từ chối đăng nhập.
-- AC4: Given chưa đăng nhập, When truy cập chức năng yêu cầu đăng nhập, Then hệ thống từ chối truy cập, không trả dữ liệu được bảo vệ và không thực hiện thao tác.
-- AC5: Given đã đăng nhập nhưng không có quyền, When truy cập hoặc gửi yêu cầu trực tiếp đến chức năng ngoài quyền, Then hệ thống từ chối, không trả dữ liệu và không thay đổi dữ liệu (BR-01, REQ-02).
+### US-M1-01. Đăng nhập theo vai trò
+Là người dùng có tài khoản, tôi muốn đăng nhập để sử dụng các chức năng theo quyền được cấp.
+- **Tham chiếu:** REQ-01, REQ-02; NFR-04
+- **AC1:** Given tài khoản đang hoạt động, When nhập đúng tên đăng nhập và mật khẩu, Then đăng nhập thành công và chuyển đến giao diện phù hợp với vai trò.
+- **AC2:** Given đang ở màn hình đăng nhập, When bỏ trống tên đăng nhập hoặc mật khẩu, Then hệ thống yêu cầu nhập đầy đủ thông tin và không cho đăng nhập.
+- **AC3:** Given đang ở màn hình đăng nhập, When nhập sai tên đăng nhập hoặc mật khẩu, Then hiện `"Tên đăng nhập hoặc mật khẩu không chính xác"` và từ chối đăng nhập.
+- **AC4:** Given chưa đăng nhập, When truy cập chức năng yêu cầu đăng nhập, Then hệ thống từ chối truy cập, không trả dữ liệu được bảo vệ và không thực hiện thao tác.
+- **AC5:** Given đã đăng nhập nhưng không có quyền sử dụng một chức năng, When truy cập hoặc gửi yêu cầu trực tiếp đến chức năng đó, Then hệ thống từ chối, không trả dữ liệu ngoài quyền và không thay đổi dữ liệu (NFR-04).
 
-**US-M1-02.** Là quản trị viên, tôi muốn quản lý tài khoản và phân quyền cho nhân viên để họ chỉ sử dụng các chức năng phù hợp với vai trò.
-- AC1: Given quản trị viên mở danh sách tài khoản, Then thấy họ tên, tên đăng nhập, vai trò và trạng thái; không hiển thị mật khẩu (REQ-02).
-- AC2: Given thông tin hợp lệ và tên đăng nhập chưa tồn tại, When chọn vai trò và bấm Lưu, Then tài khoản mới xuất hiện trong danh sách đúng thông tin và vai trò.
-- AC3: Given bỏ trống trường bắt buộc, nhập sai định dạng hoặc trùng tên đăng nhập với tài khoản khác, When bấm Lưu, Then báo lỗi và không lưu (giữ nguyên tên đăng nhập của chính tài khoản đang sửa không bị xem là trùng).
-- AC4: Given tài khoản tồn tại, When cập nhật thông tin hoặc vai trò rồi lưu, Then thông tin mới được cập nhật và quyền mới áp dụng cho các yêu cầu tiếp theo.
-- AC5: Given tài khoản nhân viên tồn tại, When khóa hoặc mở khóa, Then tài khoản bị khóa không thể đăng nhập hoặc tiếp tục truy cập; tài khoản mở khóa đăng nhập lại được nếu thông tin hợp lệ.
-- AC6: Given người dùng không có quyền quản lý tài khoản, When yêu cầu xem, thêm, sửa, phân quyền hoặc khóa/mở khóa, Then hệ thống từ chối và không thay đổi dữ liệu (BR-01).
+### US-M1-02. Quản lý tài khoản và phân quyền
+Là quản trị viên, tôi muốn quản lý tài khoản và phân quyền cho nhân viên để họ chỉ sử dụng các chức năng phù hợp với vai trò.
+- **Tham chiếu:** REQ-02; NFR-04, NFR-05
+- **AC1:** Given quản trị viên có quyền quản lý tài khoản, When mở danh sách tài khoản, Then thấy họ tên, tên đăng nhập, vai trò và trạng thái của từng tài khoản; không hiển thị mật khẩu.
+- **AC2:** Given thông tin tài khoản hợp lệ và tên đăng nhập chưa được sử dụng, When quản trị viên chọn vai trò và lưu, Then tài khoản mới xuất hiện trong danh sách với đúng thông tin và vai trò.
+- **AC3:** Given quản trị viên đang thêm hoặc sửa tài khoản, When bỏ trống trường bắt buộc, nhập sai định dạng hoặc dùng tên đăng nhập của tài khoản khác, Then hệ thống báo lỗi và không lưu thay đổi (giữ nguyên tên đăng nhập của chính tài khoản đang sửa không bị xem là trùng).
+- **AC4:** Given tài khoản tồn tại và quản trị viên có quyền quản lý, When chỉnh sửa thông tin hoặc thay đổi vai trò rồi lưu, Then thông tin mới được cập nhật và quyền mới được áp dụng cho các yêu cầu truy cập tiếp theo.
+- **AC5:** Given tài khoản nhân viên tồn tại, When quản trị viên khóa hoặc mở khóa tài khoản, Then trạng thái được cập nhật; tài khoản bị khóa không thể đăng nhập hoặc tiếp tục truy cập chức năng yêu cầu xác thực; tài khoản được mở khóa có thể đăng nhập nếu thông tin hợp lệ.
+- **AC6:** Given người dùng không có quyền quản lý tài khoản, When yêu cầu xem, thêm, sửa, phân quyền hoặc khóa/mở khóa tài khoản, Then hệ thống từ chối, không trả thông tin ngoài quyền và không thay đổi dữ liệu (NFR-04).
 
-**US-M1-03.** Là quản trị viên, tôi muốn quản lý danh mục dịch vụ và bảng giá để nhân viên, bệnh nhân và chatbot tra cứu thông tin.
-- AC1: Given quản trị viên mở danh sách dịch vụ và bảng giá, Then thấy mã dịch vụ, tên dịch vụ, đơn giá hiện hành và trạng thái cung cấp (REQ-02).
-- AC2: Given nhập đầy đủ thông tin dịch vụ hợp lệ, When bấm Lưu, Then hệ thống tự sinh mã dịch vụ duy nhất và hiển thị dịch vụ mới cùng đơn giá.
-- AC3: Given bỏ trống thông tin bắt buộc, nhập đơn giá không phải số hoặc đơn giá âm, When bấm Lưu, Then báo lỗi và không lưu thay đổi.
-- AC4: Given dịch vụ đã tồn tại, When chỉnh sửa thông tin hoặc đơn giá hợp lệ rồi lưu, Then cập nhật thông tin mới, giữ nguyên mã dịch vụ và không đổi số tiền của các giao dịch cũ.
-- AC5: Given dịch vụ đang cung cấp, When xác nhận ngừng cung cấp, Then chuyển sang trạng thái Ngừng cung cấp, ẩn khỏi danh sách đặt lịch mới; lịch hẹn và hồ sơ cũ vẫn giữ lại.
-- AC6: Given người dùng không có quyền quản lý dịch vụ/bảng giá, When yêu cầu thêm, sửa hoặc ngừng cung cấp, Then hệ thống từ chối và không thay đổi dữ liệu (BR-01).
-- AC7: Given quản trị viên đã cập nhật giá dịch vụ, When chatbot tra cứu bảng giá, Then trả về đúng mức giá mới đã lưu, không dùng giá cũ (BR-09, REQ-11).
+### US-M1-03. Quản lý danh mục dịch vụ và bảng giá
+Là quản trị viên, tôi muốn quản lý danh mục dịch vụ, thời lượng và bảng giá để các module sử dụng thông tin chính xác khi đặt lịch và tra cứu giá.
+- **Tham chiếu:** REQ-02; BR-03, BR-14; NFR-04 | **Liên quan:** REQ-06, REQ-07, REQ-11; BR-06
+- **AC1:** Given quản trị viên có quyền quản lý dịch vụ, When mở danh sách dịch vụ, Then hệ thống hiển thị mã dịch vụ, tên dịch vụ, thời lượng, giá hiện hành và trạng thái cung cấp.
+- **AC2:** Given quản trị viên có quyền quản lý dịch vụ, When nhập đầy đủ thông tin hợp lệ và bấm Lưu, Then hệ thống tự sinh mã dịch vụ duy nhất và hiển thị dịch vụ mới trong danh sách.
+- **AC3:** Given quản trị viên đang thêm hoặc sửa dịch vụ, When bỏ trống thông tin bắt buộc, nhập giá không hợp lệ hoặc giá âm, Then hệ thống báo lỗi và không lưu thay đổi.
+- **AC4:** Given dịch vụ đã tồn tại, When quản trị viên chỉnh sửa thông tin, thời lượng hoặc giá hợp lệ và bấm Lưu, Then hệ thống cập nhật thông tin, giữ nguyên mã dịch vụ và không thay đổi số tiền của các giao dịch đã ghi nhận trước đó.
+- **AC5:** Given dịch vụ đang được cung cấp, When quản trị viên xác nhận ngừng cung cấp, Then dịch vụ không xuất hiện trong danh sách chọn khi đặt lịch mới nhưng dữ liệu lịch sử vẫn được giữ lại.
+- **AC6:** Given người dùng không có quyền quản lý dịch vụ và bảng giá, When yêu cầu thêm, sửa hoặc ngừng cung cấp dịch vụ, Then hệ thống từ chối và không thay đổi dữ liệu (NFR-04).
+- **AC7:** Given quản trị viên đã cập nhật giá dịch vụ, When chatbot tra cứu bảng giá, Then hệ thống cung cấp đúng giá hiện hành; nếu là giá dạng khoảng, cung cấp đầy đủ giá tối thiểu và tối đa (BR-14).
+- **AC8:** Given quản trị viên đang thêm hoặc sửa dịch vụ, When nhập thời lượng 45 phút, Then hệ thống báo lỗi vì thời lượng phải là bội số dương của 30 phút; các giá trị như 30, 60, 90 phút được chấp nhận về thời lượng (BR-03).
+- **AC9:** Given quản trị viên chọn giá dạng khoảng, When nhập giá tối thiểu lớn hơn giá tối đa, Then hệ thống báo lỗi và không lưu thay đổi.
 
 ## M2 – Quản lý bác sĩ và lịch làm việc (Trần Cẩm Tú)
 
