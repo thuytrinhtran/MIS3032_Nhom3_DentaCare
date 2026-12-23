@@ -1,62 +1,83 @@
 # Quy trình AS-IS và TO-BE
 
-Người viết: Trần Cẩm Tú (BA). Nguồn: phỏng vấn thử với AI đóng vai nhân viên lễ tân DentaCare. (xem `06_AI_Log_Tú.md`), xác nhận lại với chủ ngày 22/12/2026.
+Người viết: Trần Cẩm Tú (BA). Nguồn: phỏng vấn thử với AI đóng vai nhân viên lễ tân DentaCare. (xem `06_AI_Log/AI_Usage_Log_Tú.md`).
 
-## AS-IS – Quy trình hiện tại (đặt lịch qua điện thoại)
-
-```mermaid
-flowchart LR
-  A[Khách gọi điện đặt lịch] --> B[Lễ tân hỏi dịch vụ và ngày mong muốn]
-  B --> C[Lễ tân dò ghi chú lịch của 4 bác sĩ]
-  C --> D{Khung giờ phù hợp?}
-  D -- Không --> E[Lễ tân dò lại và trao đổi giờ khác]
-  E --> C
-  D -- Có --> F[Lễ tân ghi nhận yêu cầu]
-  F --> G[Lễ tân chốt và xác nhận lịch]
-  G --> H[Lễ tân nhắc lịch thủ công khi rảnh]
-  H --> I{Khách có đến?}
-  I -- Có --> J[Khám; điều trị và thanh toán theo tiến độ riêng]
-  I -- Không --> K[Khách quên lịch hoặc Không đến]
-  L[Khách gọi hỏi giá] --> M[Lễ tân dò bảng giá và trả lời]
-  N[Bác sĩ báo đổi lịch hoặc nghỉ đột xuất] --> O[Lễ tân rà từng lịch và gọi khách đổi/hủy]
-```
-
-| Bước | Vấn đề | Hậu quả |
-| --- | --- | --- |
-| B, C | Không có màn hình lịch chung trực quan; lễ tân dò qua nhiều ghi chú và có thể nhầm trạng thái Chờ xác nhận, Đã hủy hoặc Vắng mặt (khách không đến). | Mất thời gian khi cuộc gọi dồn dập, có nguy cơ hiểu sai khung giờ còn trống. |
-| G, H | Xác nhận và nhắc lịch được thực hiện thủ công khi lễ tân rảnh. | Dễ bỏ sót nhắc lịch; khách quên hẹn hoặc Không đến. |
-| L, M | Lễ tân phải dò bảng giá mỗi khi khách hỏi; giá có thể thay đổi khi dịch vụ được cập nhật. | Có nguy cơ báo giá cũ; dự thảo Charter ước lượng 8–12 cuộc gọi hỏi giá/ngày, cần xác nhận. |
-| N, O | Khi bác sĩ đổi lịch/nghỉ đột xuất, lễ tân phải rà từng lịch và gọi khách. | Tốn công, có nguy cơ bỏ sót khách bị ảnh hưởng. |
-| J | Trạng thái lịch hẹn không phải lúc nào cũng cùng tiến độ với hồ sơ điều trị và thanh toán. | Nếu không quản lý riêng, nhân viên dễ nhầm trạng thái các nghiệp vụ. |
-
-## TO-BE – Quy trình với DentaCare
+## AS-IS – Quy trình hiện tại
 
 ```mermaid
 flowchart LR
-  A[Quản trị viên quản lý tài khoản, dịch vụ và bảng giá] --> B[Nhân viên được phân quyền cập nhật bác sĩ và lịch làm việc]
-  B --> C[Khách hoặc lễ tân chọn bác sĩ, dịch vụ, ngày và giờ]
-  C --> D{Khung giờ làm việc và còn khả dụng?}
-  D -- Không --> E[Thông báo và chọn khung giờ khác]
-  E --> C
-  D -- Có --> F[Tạo lịch Chờ xác nhận]
-  F --> G[Lễ tân xác nhận lịch]
-  G --> H[Thông báo trạng thái lịch cho khách]
-  H --> I[Hệ thống tự nhắc lịch đã xác nhận]
-  I --> J[Khách đến; bác sĩ xem lịch được phân công]
-  B --> K[Bác sĩ đổi lịch hoặc nghỉ]
-  K --> L[Hệ thống liệt kê lịch hẹn bị ảnh hưởng]
-  L --> M[Lễ tân liên hệ khách và cập nhật lịch]
-  N[Khách hỏi giá] --> O[Chatbot tra cứu bảng giá hiện hành]
-  O --> P[Trả lời theo dữ liệu, không chẩn đoán]
+    A[Khách gọi điện đặt lịch hoặc hỏi thông tin] --> B[Lễ tân tiếp nhận nhu cầu]
+    B --> C{Nhu cầu chính?}
+    C -->|Hỏi giá| D[Lễ tân tra cứu và thông báo giá]
+    D --> E[Giải đáp thông tin dịch vụ]
+    E --> F{Khách muốn đặt lịch?}
+    F -->|Không| Z([Kết thúc])
+    F -->|Có| G[Thu thập thông tin, dịch vụ và giờ mong muốn]
+    C -->|Đặt lịch| G
+    G --> H[Tra lịch bác sĩ và trao đổi giờ phù hợp]
+    H --> I{Có giờ phù hợp?}
+    I -->|Có| J[Tiếp nhận / ghi nhận lịch hẹn]
+    I -->|Chưa có| K[Trao đổi giờ khác hoặc hẹn liên hệ lại]
+    K --> H
+    J --> L[Khách tự nhớ lịch; hiện trạng thường quên lịch]
+    L --> M{Kết quả lịch hẹn?}
+    M -->|Đến khám| N[Bác sĩ khám; ghi nhận điều trị và thanh toán]
+    M -->|Quên / không đến| O[Khách không đến lịch hẹn]
+    N --> Z
+    O --> Z
+    P[Bác sĩ báo nghỉ hoặc đổi ca] --> Q[Lễ tân rà sổ lịch thủ công]
+    Q --> R[Liên hệ từng khách để đổi hoặc hủy]
+    R --> S[Cập nhật sổ / giấy ghi chú]
+    S --> Z
 ```
 
-| Thay đổi | Giải quyết vấn đề | Module |
+| Bước | Vấn đề hiện tại | Hậu quả |
 | --- | --- | --- |
-| Lịch chung theo bác sĩ, hiển thị rõ trạng thái lịch hẹn | Lễ tân tra cứu trực quan, hạn chế nhầm lịch Chờ xác nhận, Đã hủy và Không đến. | M2, M3 |
-| Kiểm tra lịch làm việc và khung giờ trước khi xác nhận | Hạn chế đặt ngoài giờ hoặc trùng lịch; cần thống nhất trạng thái nào giữ chỗ. | M2, M3 |
-| Tự động nhắc lịch đã xác nhận | Giảm nhắc thủ công và nguy cơ khách quên hẹn. | M3 |
-| Liệt kê lịch bị ảnh hưởng khi bác sĩ đổi lịch/nghỉ | Giảm rà soát thủ công và nguy cơ bỏ sót khách cần thông báo. | M2, M3 |
-| Chatbot tra cứu bảng giá hiện hành; Quản trị viên quản lý dịch vụ/bảng giá | Hạn chế báo giá cũ; chatbot không chẩn đoán. | M1, M5 |
-| Quản lý riêng trạng thái lịch hẹn, điều trị và thanh toán | Tránh nhầm lẫn giữa các tiến độ nghiệp vụ. | M3, M4 |
+| L, M | Bệnh nhân thường quên lịch; chưa có chi tiết về cách nhắc lịch hiện tại. | Có nguy cơ khách không đến lịch hẹn. |
+| H, J | Cách tra cứu lịch, ghi nhận lịch và kiểm soát trùng chưa được mô tả trong tài liệu nguồn; sơ đồ giả định lễ tân phối hợp với lịch bác sĩ. | Cần xác nhận quy trình hiện tại và điểm dễ sai với lễ tân. |
+| D, E | Nhu cầu tra cứu dịch vụ/bảng giá được nêu trong Charter, nhưng cách quản lý bảng giá hiện nay chưa được xác nhận. | Cần thống nhất nguồn giá hiện hành và người cập nhật. |
+| P–S | Charter nêu rủi ro lịch bác sĩ thay đổi là nội dung cần xem xét, chưa phải hiện trạng đã khảo sát. | Cần xác nhận cách phát hiện lịch bị ảnh hưởng và liên hệ bệnh nhân. |
 
+## TO-BE – Quy trình đề xuất với DentaCare
 
+```mermaid
+flowchart TD
+    A[Người được phân quyền cập nhật ca làm / ngày nghỉ] --> B[Hệ thống kiểm tra quy tắc ca và lịch hiện có]
+    B --> C{Có lịch hẹn bị ảnh hưởng?}
+    C -->|Có| D[Hiển thị danh sách lịch cần xử lý]
+    D --> E[Lễ tân liên hệ bệnh nhân và thống nhất phương án]
+    E --> F[Cập nhật đổi / hủy lịch, lưu lịch sử]
+    C -->|Không| G[Lưu lịch làm việc]
+    F --> G
+    H[Khách dùng website, chatbot, điện thoại hoặc đến quầy] --> I{Hỏi giá hay đặt lịch?}
+    I -->|Hỏi giá| J[Tra bảng giá dịch vụ hiện hành]
+    J --> K{Tiếp tục đặt lịch?}
+    K -->|Không| Z([Kết thúc])
+    K -->|Có| L
+    I -->|Đặt lịch| L[Chọn dịch vụ, bác sĩ nếu có và thời gian mong muốn]
+    L --> M[Hệ thống kiểm tra ca làm, ngày nghỉ và lịch đang chiếm chỗ]
+    M --> N{Khung giờ hợp lệ?}
+    N -->|Không| L
+    N -->|Có| O[Lưu yêu cầu ở trạng thái Chờ xác nhận]
+    O --> P[Lễ tân xác nhận hoặc đề nghị khách chọn giờ khác]
+    P --> Q{Được xác nhận?}
+    Q -->|Không| R[Cập nhật trạng thái phù hợp và thông báo kết quả]
+    Q -->|Có| S[Cập nhật Đã xác nhận và gửi thông báo]
+    S --> T[Gửi nhắc lịch theo chính sách đã thống nhất]
+    T --> U{Kết quả buổi hẹn?}
+    U -->|Khách đến| V[Khám; cập nhật lịch Hoàn thành]
+    U -->|Khách vắng| W[Cập nhật Không đến]
+    V --> X[Quản lý hồ sơ điều trị và thanh toán riêng]
+    W --> Z
+    X --> Z
+    R --> Z
+```
+
+| Thay đổi đề xuất | Vấn đề được xử lý | Module |
+| --- | --- | --- |
+| Quản lý hồ sơ bác sĩ, ca làm, ngày nghỉ và khung giờ nhận lịch tập trung. | Giảm thời gian tra cứu thủ công; kiểm tra lịch nhất quán theo từng bác sĩ. | M2 |
+| Kiểm tra lịch đang chiếm chỗ và hiển thị giờ phù hợp trước khi tiếp nhận yêu cầu. | Hạn chế xếp trùng và tiếp nhận lịch ngoài ca. | M2, M3 |
+| Liệt kê lịch bị ảnh hưởng khi đổi ca/nghỉ; hỗ trợ xử lý và lưu lịch sử. | Giảm nguy cơ bỏ sót bệnh nhân cần liên hệ. | M2, M3 |
+| Quản lý trạng thái lịch hẹn và gửi thông báo/nhắc lịch theo chính sách được xác nhận. | Giúp lễ tân và bệnh nhân theo dõi kết quả đặt lịch rõ ràng hơn. | M3 |
+| Tra cứu bảng giá hiện hành; chatbot hỗ trợ câu hỏi trong phạm vi, không chẩn đoán. | Hạn chế cung cấp giá cũ và phản hồi ngoài phạm vi chuyên môn. | M1, M5 |
+| Lưu trạng thái lịch hẹn riêng với hồ sơ điều trị và thanh toán. | Tránh nhầm lẫn giữa việc đến khám, tiến độ điều trị và khoản thu. | M3, M4 |
