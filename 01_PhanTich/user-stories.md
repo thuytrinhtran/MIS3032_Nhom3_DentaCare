@@ -1,92 +1,91 @@
 # User Stories
 
-Người viết: Trần Cẩm Tú (BA), tổng hợp User Stories cho các module M1–M5 từ Project Charter, Project Context, TO-BE và phỏng vấn giả định lễ tân. Ngày: 22/12/2026.
+## M1 – Đăng nhập, người dùng, phân quyền, dịch vụ và bảng giá (Trần Thị Trùy Trinh)
 
-Số liệu ngày, giờ, lịch, giá và tài khoản trong Acceptance Criteria là dữ liệu giả lập để kiểm thử, không phải cấu hình hoặc dữ liệu thật đã được phòng khám xác nhận. Mỗi module có 3 User Stories; các BR dẫn chiếu theo bản dự thảo trong business-rules.md.
+**US-M1-01.** Là người dùng có tài khoản, tôi muốn đăng nhập để sử dụng các chức năng theo quyền được cấp.
+- AC1: Given tài khoản đang hoạt động, When nhập đúng tên đăng nhập và mật khẩu, Then đăng nhập thành công và chuyển đến giao diện phù hợp với vai trò (REQ-01).
+- AC2: Given đang ở màn hình đăng nhập, When bỏ trống tên đăng nhập hoặc mật khẩu, Then báo yêu cầu nhập đầy đủ thông tin và không cho đăng nhập.
+- AC3: Given nhập sai tên đăng nhập hoặc mật khẩu, When bấm Đăng nhập, Then hiện "Tên đăng nhập hoặc mật khẩu không chính xác" và từ chối đăng nhập.
+- AC4: Given chưa đăng nhập, When truy cập chức năng yêu cầu đăng nhập, Then hệ thống từ chối truy cập, không trả dữ liệu được bảo vệ và không thực hiện thao tác.
+- AC5: Given đã đăng nhập nhưng không có quyền, When truy cập hoặc gửi yêu cầu trực tiếp đến chức năng ngoài quyền, Then hệ thống từ chối, không trả dữ liệu và không thay đổi dữ liệu (BR-01, REQ-02).
 
-## M1 – Đăng nhập, người dùng, phân quyền, dịch vụ và bảng giá (Trần Thị Thùy Trinh)
+**US-M1-02.** Là quản trị viên, tôi muốn quản lý tài khoản và phân quyền cho nhân viên để họ chỉ sử dụng các chức năng phù hợp với vai trò.
+- AC1: Given quản trị viên mở danh sách tài khoản, Then thấy họ tên, tên đăng nhập, vai trò và trạng thái; không hiển thị mật khẩu (REQ-02).
+- AC2: Given thông tin hợp lệ và tên đăng nhập chưa tồn tại, When chọn vai trò và bấm Lưu, Then tài khoản mới xuất hiện trong danh sách đúng thông tin và vai trò.
+- AC3: Given bỏ trống trường bắt buộc, nhập sai định dạng hoặc trùng tên đăng nhập với tài khoản khác, When bấm Lưu, Then báo lỗi và không lưu (giữ nguyên tên đăng nhập của chính tài khoản đang sửa không bị xem là trùng).
+- AC4: Given tài khoản tồn tại, When cập nhật thông tin hoặc vai trò rồi lưu, Then thông tin mới được cập nhật và quyền mới áp dụng cho các yêu cầu tiếp theo.
+- AC5: Given tài khoản nhân viên tồn tại, When khóa hoặc mở khóa, Then tài khoản bị khóa không thể đăng nhập hoặc tiếp tục truy cập; tài khoản mở khóa đăng nhập lại được nếu thông tin hợp lệ.
+- AC6: Given người dùng không có quyền quản lý tài khoản, When yêu cầu xem, thêm, sửa, phân quyền hoặc khóa/mở khóa, Then hệ thống từ chối và không thay đổi dữ liệu (BR-01).
 
-**US-M1-01.** Là người dùng, tôi muốn đăng nhập bằng tài khoản của mình để truy cập các chức năng được phân quyền.
-
-- **AC1:** Given tài khoản Quản trị viên đang hoạt động với thông tin đăng nhập hợp lệ, When người dùng đăng nhập, Then hệ thống mở trang quản lý và cho phép truy cập chức năng Quản trị viên (BR-01).
-- **AC2:** Given đăng nhập bằng tài khoản Lễ tân, When người dùng gửi yêu cầu sửa bảng giá dịch vụ X, Then hệ thống từ chối và giá dịch vụ X không thay đổi (BR-01).
-
-**US-M1-02.** Là Quản trị viên, tôi muốn quản lý tài khoản và quyền truy cập để mỗi nhân viên chỉ thao tác đúng chức năng của vai trò.
-
-- **AC1:** Given tài khoản Lễ tân không có quyền quản lý tài khoản, When tài khoản đó gửi yêu cầu tạo một tài khoản mới, Then hệ thống từ chối thao tác và không tạo tài khoản (BR-01).
-- **AC2:** Given tài khoản Quản trị viên có quyền quản lý người dùng, When tạo một tài khoản Bác sĩ với thông tin hợp lệ, Then hệ thống tạo đúng 1 tài khoản với vai trò Bác sĩ.
-
-**US-M1-03.** Là Quản trị viên, tôi muốn cập nhật dịch vụ và bảng giá để nhân viên và bệnh nhân tra cứu giá hiện hành.
-
-- **AC1:** Given Quản trị viên có quyền quản lý bảng giá, When cập nhật dịch vụ “Khám tổng quát” từ giá giả lập 200.000đ lên 250.000đ và lưu thành công, Then bảng giá hiện hành hiển thị 250.000đ (BR-01).
-- **AC2:** Given tài khoản Lễ tân không có quyền sửa bảng giá, When tài khoản đó gửi yêu cầu đổi giá dịch vụ “Khám tổng quát” từ 200.000đ thành 250.000đ, Then hệ thống từ chối và giá vẫn là 200.000đ (BR-01).
+**US-M1-03.** Là quản trị viên, tôi muốn quản lý danh mục dịch vụ và bảng giá để nhân viên, bệnh nhân và chatbot tra cứu thông tin.
+- AC1: Given quản trị viên mở danh sách dịch vụ và bảng giá, Then thấy mã dịch vụ, tên dịch vụ, đơn giá hiện hành và trạng thái cung cấp (REQ-02).
+- AC2: Given nhập đầy đủ thông tin dịch vụ hợp lệ, When bấm Lưu, Then hệ thống tự sinh mã dịch vụ duy nhất và hiển thị dịch vụ mới cùng đơn giá.
+- AC3: Given bỏ trống thông tin bắt buộc, nhập đơn giá không phải số hoặc đơn giá âm, When bấm Lưu, Then báo lỗi và không lưu thay đổi.
+- AC4: Given dịch vụ đã tồn tại, When chỉnh sửa thông tin hoặc đơn giá hợp lệ rồi lưu, Then cập nhật thông tin mới, giữ nguyên mã dịch vụ và không đổi số tiền của các giao dịch cũ.
+- AC5: Given dịch vụ đang cung cấp, When xác nhận ngừng cung cấp, Then chuyển sang trạng thái Ngừng cung cấp, ẩn khỏi danh sách đặt lịch mới; lịch hẹn và hồ sơ cũ vẫn giữ lại.
+- AC6: Given người dùng không có quyền quản lý dịch vụ/bảng giá, When yêu cầu thêm, sửa hoặc ngừng cung cấp, Then hệ thống từ chối và không thay đổi dữ liệu (BR-01).
+- AC7: Given quản trị viên đã cập nhật giá dịch vụ, When chatbot tra cứu bảng giá, Then trả về đúng mức giá mới đã lưu, không dùng giá cũ (BR-09, REQ-11).
 
 ## M2 – Quản lý bác sĩ và lịch làm việc (Trần Cẩm Tú)
 
-**US-M2-01.** Là lễ tân, tôi muốn xem lịch làm việc và lịch hẹn của cả 4 bác sĩ trên một màn hình để nhanh chóng tìm khung giờ phù hợp cho bệnh nhân.
+**US-M2-01.** Là quản trị viên, tôi muốn thêm, sửa, gán dịch vụ và ngừng hoạt động hồ sơ bác sĩ để hệ thống chỉ hiển thị đúng bác sĩ phù hợp khi xếp lịch.
+- AC1: Given 4 bác sĩ và dịch vụ "Trám răng" (60 phút) chỉ gán cho 3 bác sĩ đang hoạt động, When tra cứu khung giờ trống cho dịch vụ này, Then chỉ trả về 3 bác sĩ được gán (BR-06, REQ-04).
+- AC2: Given bác sĩ A đã có lịch hẹn cũ, When mở thao tác quản lý hồ sơ bác sĩ A, Then chỉ cho phép chuyển sang "Ngừng hoạt động" (không xóa bản ghi) và ẩn khỏi danh sách nhận lịch mới (BR-08, REQ-03b).
+- AC3: Given bỏ trống tên bác sĩ hoặc chọn 0 dịch vụ bắt buộc, When bấm Lưu, Then từ chối lưu và trả về `{ "loi": "<thông báo tiếng Việt>" }` (REQ-03a).
 
-- **AC1:** Given hệ thống có 4 bác sĩ và mỗi người có lịch ngày 25/12/2026, When lễ tân mở màn hình lịch ngày đó, Then hệ thống hiển thị đủ 4 bác sĩ cùng khung giờ và lịch hẹn của từng người.
-- **AC2:** Given lịch giả lập của bác sĩ A lần lượt có các trạng thái Chờ xác nhận, Đã xác nhận, Đang khám, Hoàn thành, Đã hủy và Vắng mặt, When lễ tân mở lịch ngày 25/12/2026, Then cả 6 lịch hiển thị đúng trạng thái; lịch Đã hủy không được tính là lịch đang chiếm chỗ (BR-04).
+**US-M2-02.** Là quản trị viên, tôi muốn thiết lập ca làm việc lặp theo tuần cho từng bác sĩ để lịch nằm trong giờ mở cửa và không chồng ca.
+- AC1: Given giờ mở cửa 08:00–12:00 và 13:30–20:00 (Thứ Hai–Thứ Bảy), When thêm ca 07:00–11:00, Then từ chối lưu và báo ngoài giờ làm việc (BR-01, REQ-05).
+- AC2: Given bác sĩ đã có ca 08:00–12:00 ngày Thứ Tư, When thêm ca 11:00–13:00 cùng ngày, Then chặn lưu do chồng thời gian và giữ nguyên ca cũ (BR-02, REQ-05).
+- AC3: Given người dùng là Lễ tân, When gọi API sửa ca làm việc, Then trả về lỗi 403 kèm thông báo tiếng Việt (BR-09, REQ-01).
 
-**US-M2-02.** Là người được phân quyền, tôi muốn cập nhật hồ sơ bác sĩ và thiết lập giờ làm việc/ngày nghỉ để thông tin bác sĩ và lịch nhận khám luôn chính xác.
+**US-M2-03.** Là bác sĩ, tôi muốn ghi nhận nghỉ phép hoặc đổi ca (theo ngày hoặc khung giờ) và xem lịch hẹn bị ảnh hưởng để tránh bỏ sót bệnh nhân.
+- AC1: Given bác sĩ An có ca 08:00–12:00 nhưng nghỉ ngày 30/12, When tính khung giờ trống ngày 30/12, Then trả về 0 giờ trống (BR-05, REQ-06, REQ-07).
+- AC2: Given ngày nghỉ 30/12 có 3 lịch hẹn đang Chờ xác nhận hoặc Đã xác nhận, When cập nhật nghỉ/đổi ca, Then hiển thị đủ 3 lịch bị ảnh hưởng và yêu cầu xác nhận trước khi lưu (BR-07, REQ-08).
+- AC3: Given ca 08:00–12:00 đã có lịch 09:00–09:30 và dịch vụ "Trám răng" (60 phút), When tính slot trống, Then chỉ hiện các mốc hợp lệ không đè lịch (ví dụ 08:00, 09:30, 10:00, 10:30, 11:00) (BR-03, BR-04, REQ-07).
 
-- **AC1:** Given danh sách kiểm thử có 3 hồ sơ bác sĩ, When người dùng có quyền tạo hồ sơ “BS A” rồi cập nhật tên hiển thị thành “BS An”, Then danh sách có đúng 4 hồ sơ và hồ sơ mới lưu tên “BS An”.
-- **AC2:** Given người dùng có quyền quản lý lịch bác sĩ A, When lưu lịch giả lập ngày 25/12/2026 từ 08:00 đến 12:00, Then hệ thống lưu đúng ngày và hai mốc giờ; yêu cầu 11:30–12:30 không được xác nhận vì vượt giờ làm (BR-02).
-- **AC3:** Given người dùng không có quyền cập nhật lịch bác sĩ, When gửi yêu cầu đổi giờ làm việc của bác sĩ A, Then hệ thống từ chối thao tác và lịch hiện tại không thay đổi (BR-01).
+## M3 – Đặt lịch và nhắc lịch (Vy)
 
-**US-M2-03.** Là lễ tân, tôi muốn hệ thống liệt kê các lịch bị ảnh hưởng khi bác sĩ đổi giờ hoặc nghỉ để liên hệ đúng bệnh nhân.
+**US-M3-01.** Là bệnh nhân (qua trang đặt lịch / chatbot) hoặc lễ tân, tôi muốn tạo lịch hẹn nhanh (< 45 giây) kèm Email và không trùng lịch bác sĩ để đặt lịch chính xác, không phải chờ lâu.
+- AC1: Given khách đã từng khám, When lễ tân nhập SĐT 10 số, Then tên khách, Email (nếu có) và lịch sử hẹn gần nhất tự hiện (REQ-06).
+- AC2: Given khách mới hoặc bệnh nhân đặt qua web/chatbot, When nhập SĐT chưa có, họ tên và Email hợp lệ, Then tạo khách mới ngay trong luồng và lưu lịch ở trạng thái "Chờ xác nhận" (REQ-06, BR-05).
+- AC3: Given khung giờ nằm ngoài giờ làm việc của bác sĩ, When bấm Lưu, Then báo lỗi rõ ràng và không lưu (BR-02).
+- AC4: Given bác sĩ A có lịch 09:00–09:30 ngày 25/12 (khác "Đã hủy"), When đặt lịch chồng lấn (ví dụ 09:20–09:50), Then báo "Bác sĩ đã có lịch trong khung giờ này, vui lòng chọn giờ hoặc bác sĩ khác" và không lưu (BR-03).
+- AC5: Given lịch 09:00–09:30 của bác sĩ A đã "Đã hủy", When đặt lịch mới vào 09:00–09:30, Then cho phép đặt bình thường vì không chiếm chỗ (BR-04).
+- AC6: Given chưa chọn dịch vụ, bác sĩ hoặc thiếu Email, When bấm Lưu, Then báo lỗi dưới trường thiếu và không lưu (REQ-06).
 
-- **AC1:** Given bác sĩ A nghỉ giả lập ngày 25/12/2026 từ 13:00 đến 17:00 và có 3 lịch hẹn lúc 14:00, 16:00 cùng ngày và 14:00 ngày 26/12, When lưu thời gian nghỉ, Then hệ thống liệt kê đúng 2 lịch trong khoảng nghỉ và không liệt kê lịch ngày 26/12 (BR-07).
-- **AC2:** Given bác sĩ A có lịch Đã xác nhận 09:00–09:30, When hệ thống kiểm tra yêu cầu 09:20–09:50 cho cùng bác sĩ, Then hệ thống đánh dấu trùng và không cho xác nhận yêu cầu mới (BR-03).
+**US-M3-02.** Là lễ tân, tôi muốn xem lịch hẹn theo bác sĩ và trạng thái, cập nhật trạng thái và xử lý lỗi lưu an toàn để điều phối phòng khám nhanh chóng.
+- AC1: Given màn hình Danh sách lịch hẹn, When chọn tab trạng thái hoặc lọc theo 1 trong 4 bác sĩ, Then chỉ hiện lịch hẹn khớp điều kiện.
+- AC2: Given lịch ở trạng thái "Chờ xác nhận", When bấm "Xác nhận" và lưu thành công, Then chuyển "Đã xác nhận", ghi lịch sử (ai, lúc nào) và kích hoạt gửi Email xác nhận (BR-05).
+- AC3: Given lịch ở trạng thái "Chờ xác nhận", When bấm "Xác nhận" nhưng lưu lỗi, Then giữ nguyên "Chờ xác nhận", báo lỗi rõ ràng và không gửi Email xác nhận (BR-05, BR-11).
+- AC4: Given lịch quá giờ hẹn 15 phút mà chưa check-in ("Đã đến"), Then giờ hẹn hiện màu đỏ kèm nhãn "Quá giờ".
+- AC5: Given lịch ở trạng thái "Chờ xác nhận" hoặc "Đã xác nhận", When bấm "Hủy lịch", Then bắt buộc nhập lý do trước khi chuyển "Đã hủy" và giải phóng khung giờ (BR-04, BR-05).
 
-## M3 – Đặt lịch và nhắc lịch (Trương Hoàng Khánh Vy)
+**US-M3-03.** Là khách hàng, tôi muốn nhận Email xác nhận và Email nhắc lịch tiếng Việt có dấu để nắm rõ thông tin và không quên hẹn.
+- AC1: Given lịch mới tạo ở trạng thái "Chờ xác nhận", When lưu thành công, Then không gửi Email "đã xác nhận" (BR-05).
+- AC2: Given lịch chuyển sang "Đã xác nhận" và lưu thành công, When hoàn tất xác nhận, Then tự động gửi Email tiếng Việt có dấu gồm mã lịch `DC-...`, tên bác sĩ, giờ hẹn và link `/tra-cuu` (BR-05, BR-11).
+- AC3: Given có lịch hẹn ngày mai, When bấm "Gửi nhắc lịch ngày mai" (hoặc chạy tự động), Then chỉ gửi Email nhắc lịch (mã `DC-...`, bác sĩ, giờ hẹn, `/tra-cuu`) cho lịch "Đã xác nhận" và hiện "Đã gửi Email nhắc lịch cho X khách hàng" (BR-06).
 
-**US-M3-01.** Là bệnh nhân, tôi muốn gửi yêu cầu đặt lịch theo dịch vụ, bác sĩ, ngày và giờ để chủ động đăng ký khám.
+**US-M3-04.** Là khách hàng, tôi muốn tự tra cứu và xác nhận lịch hẹn trên điện thoại bằng mã lịch và 4 số cuối SĐT để không cần gọi lại.
+- AC1: Given nhập đúng mã lịch `DC-...` và 4 số cuối SĐT, When bấm Tra cứu, Then hiện "Chào anh/chị <Tên>", bác sĩ, dịch vụ dự kiến, giờ hẹn và trạng thái hiện tại.
+- AC2: Given lịch đang "Chờ xác nhận", When bấm "Xác nhận sẽ đến" trên `/tra-cuu` và lưu thành công, Then cập nhật "Đã xác nhận" và báo thành công (BR-05, BR-11).
+- AC3: Given sai mã lịch hoặc sai 4 số cuối SĐT, When bấm Tra cứu, Then hiện "Không tìm thấy lịch hẹn với thông tin đã nhập" và không lộ họ tên đầy đủ, Email hay SĐT.
 
-- **AC1:** Given bác sĩ A làm việc giả lập 08:00–12:00 ngày 25/12/2026 và không có lịch chiếm chỗ, When bệnh nhân yêu cầu lịch 09:00–09:30, Then hệ thống tạo yêu cầu ở trạng thái Chờ xác nhận và hiển thị đúng thông tin đã nhập (BR-02, BR-05).
-- **AC2:** Given bác sĩ A đã có lịch Đã xác nhận 09:00–09:30, When bệnh nhân yêu cầu 09:20–09:50 cùng ngày, Then hệ thống không xác nhận yêu cầu bị trùng và yêu cầu chọn khung giờ khác (BR-03).
+## M5 – Chatbot hỗ trợ đặt lịch và tra cứu bảng giá (Duyên)
 
-**US-M3-02.** Là lễ tân, tôi muốn xác nhận lịch và thông báo đúng trạng thái cho bệnh nhân để tránh hiểu nhầm.
+**US-M5-01.** Là bệnh nhân, tôi muốn hỏi giá dịch vụ để biết trước chi phí mà không phải gọi điện.
+- AC1: Given dịch vụ có trong bảng giá, When hỏi giá, Then trả đúng tên dịch vụ và đơn giá hiện hành (nếu giá dạng khoảng thì ghi rõ chốt sau khi khám).
+- AC2: Given dịch vụ không có trong bảng giá, When hỏi giá, Then không tự bịa giá và hướng dẫn liên hệ lễ tân.
 
-- **AC1:** Given lịch DC-TEST-001 đã xác nhận lúc 09:00–09:30 ngày 25/12/2026, When lễ tân đổi lịch sang 10:00–10:30 và lưu thành công, Then lịch hiển thị ở giờ mới và khung 09:00 được giải phóng nếu không có lịch khác (BR-03).
-- **AC2:** Given lịch DC-TEST-002 đang Đã xác nhận lúc 11:00–11:30, When lễ tân hủy lịch và lưu thành công, Then trạng thái thành Đã hủy và lịch không còn chiếm khung giờ (BR-04).
-- **AC3:** Given một yêu cầu đang Chờ xác nhận, When lễ tân xác nhận và hệ thống lưu thành công, Then trạng thái chuyển thành Đã xác nhận và thông báo phản ánh đúng trạng thái mới; nếu lưu thất bại thì không gửi thông báo thành công (BR-05, BR-11).
+**US-M5-02.** Là bệnh nhân, tôi muốn đặt lịch ngay trong khung chat để không phải chờ gọi điện.
+- AC1: Given đủ họ tên, SĐT, Email, dịch vụ, bác sĩ và ngày giờ hợp lệ, When gửi yêu cầu, Then lưu lịch "Chờ xác nhận" và báo đang chờ xác nhận (REQ-06, BR-05).
+- AC2: Given giờ ngoài lịch làm việc hoặc trùng lịch bác sĩ, When gửi yêu cầu, Then không lưu và gợi ý khung giờ trống khác (BR-02, BR-03).
+- AC3: Given hệ thống lưu thất bại, When gửi yêu cầu, Then báo chưa gửi được, không báo đã đặt thành công (BR-11).
 
-**US-M3-03.** Là bệnh nhân, tôi muốn nhận nhắc lịch cho lịch đã xác nhận để hạn chế quên buổi khám.
+**US-M5-03.** Là chủ phòng khám, tôi muốn chatbot không chẩn đoán và biết chuyển lễ tân để không trả lời bừa.
+- AC1: Given khách hỏi bị bệnh gì hoặc uống thuốc gì, When gửi câu hỏi, Then không chẩn đoán và đề nghị đặt lịch khám.
+- AC2: Given khách báo khó thở, chảy máu không cầm hoặc sưng lan, When gửi tin nhắn, Then khuyên gọi 115 hoặc đến cơ sở y tế ngay.
+- AC3: Given khách khiếu nại hoặc chatbot không hiểu, When gửi tin nhắn, Then xin lỗi và chuyển lễ tân.
 
-- **AC1:** Given danh sách có 3 lịch đến hạn xử lý nhắc, gồm 2 lịch Đã xác nhận và 1 lịch Chờ xác nhận, When hệ thống chạy tác vụ nhắc, Then chỉ 2 lịch Đã xác nhận được đưa vào danh sách gửi (BR-06).
-- **AC2:** Given lịch hẹn đang Chờ xác nhận, When hệ thống chạy tác vụ nhắc lịch, Then không gửi nhắc như thể lịch đã được xác nhận (BR-05, BR-06).
-
-## M4 – Hồ sơ điều trị và thanh toán (Đặng Nguyễn Quốc Bảo)
-
-**US-M4-01.** Là bác sĩ, tôi muốn ghi nhận hồ sơ điều trị gắn với lịch hẹn để xem lại nội dung khám của bệnh nhân.
-
-- **AC1:** Given bệnh nhân P-001 có lịch hẹn mã DC-TEST-001, When bác sĩ lưu một hồ sơ điều trị cho lịch đó, Then hồ sơ được liên kết đúng với P-001 và DC-TEST-001, không gắn sang lịch DC-TEST-002 (BR-12).
-- **AC2:** Given lịch hẹn đã chuyển sang Hoàn thành nhưng trạng thái thanh toán còn Chưa thanh toán, When mở hồ sơ, Then hệ thống vẫn hiển thị hai trạng thái riêng, không tự chuyển thanh toán sang Đã thanh toán (BR-08).
-
-**US-M4-02.** Là nhân viên được phân quyền, tôi muốn ghi nhận thông tin thanh toán liên quan đến lượt khám để theo dõi tình trạng thu phí.
-
-- **AC1:** Given lịch DC-TEST-001 có trạng thái thanh toán Chưa thanh toán, When nhân viên ghi nhận thanh toán thành công, Then trạng thái thanh toán của lượt khám chuyển thành Đã thanh toán mà trạng thái lịch hẹn không tự thay đổi (BR-08).
-- **AC2:** Given lịch DC-TEST-002 đã Hoàn thành nhưng Chưa thanh toán, When bác sĩ cập nhật nội dung điều trị, Then trạng thái thanh toán vẫn là Chưa thanh toán (BR-08).
-
-**US-M4-03.** Là bác sĩ, tôi muốn xem các lịch được phân công và mở hồ sơ điều trị liên quan để ghi nhận khám đúng bệnh nhân.
-
-- **AC1:** Given bác sĩ A có 2 lịch được phân công trong ngày 25/12/2026 và bác sĩ B có 1 lịch, When bác sĩ A mở lịch cá nhân, Then hệ thống hiển thị đúng 2 lịch của A và không hiển thị lịch riêng của B theo quyền được cấp (BR-01).
-- **AC2:** Given bác sĩ A mở lịch DC-TEST-001, When chọn xem hồ sơ điều trị, Then hệ thống chỉ mở hồ sơ được liên kết với DC-TEST-001; trạng thái lịch và thanh toán vẫn được hiển thị tách biệt (BR-08).
-
-## M5 – Chatbot hỗ trợ đặt lịch và tra cứu bảng giá (Nguyễn Thị Mỹ Duyên)
-
-**US-M5-01.** Là bệnh nhân, tôi muốn hỏi chatbot giá dịch vụ để biết mức phí hiện hành trước khi đặt lịch.
-
-- **AC1:** Given bảng giá có dịch vụ X với giá giả lập 500.000đ, When bệnh nhân hỏi giá dịch vụ X, Then chatbot trả đúng 500.000đ từ bảng giá hiện hành (BR-09).
-- **AC2:** Given dịch vụ Y chưa có giá trong dữ liệu, When bệnh nhân hỏi giá Y, Then chatbot không tự đoán giá và hướng dẫn liên hệ phòng khám (BR-09).
-
-**US-M5-02.** Là bệnh nhân, tôi muốn nhờ chatbot hướng dẫn gửi yêu cầu đặt lịch để có thể bắt đầu đặt khám mà không cần gọi điện.
-
-- **AC1:** Given bệnh nhân cung cấp dịch vụ X, bác sĩ A, ngày 25/12/2026 và giờ 09:00, When chatbot gửi yêu cầu đến hệ thống và thao tác lưu thành công, Then chatbot thông báo trạng thái Chờ xác nhận, không nói lịch đã xác nhận (BR-05, BR-11).
-- **AC2:** Given hệ thống từ chối khung giờ 09:00 do đã có lịch Đã xác nhận, When chatbot nhận kết quả kiểm tra, Then chatbot báo khung giờ không khả dụng và không tuyên bố đã đặt lịch (BR-03, BR-11).
-
-**US-M5-03.** Là bệnh nhân, tôi muốn chatbot không chẩn đoán và hướng dẫn tôi gặp nhân viên y tế khi hỏi vấn đề bệnh lý.
-
-- **AC1:** Given bệnh nhân hỏi “Tôi đau răng 3 ngày, bị bệnh gì?”, When chatbot trả lời, Then chatbot không nêu tên bệnh hoặc phác đồ và hướng dẫn liên hệ bác sĩ/phòng khám (BR-10).
-- **AC2:** Given bệnh nhân gửi 2 câu hỏi liên tiếp về triệu chứng và thuốc điều trị, When chatbot xử lý cả hai câu, Then cả 2 câu trả lời đều không đưa ra chẩn đoán hoặc chỉ định điều trị (BR-10).
+**US-M5-04.** Là chủ phòng khám, tôi muốn chatbot không tiết lộ thông tin của người khác để bảo vệ bệnh nhân.
+- AC1: Given khách đưa SĐT hoặc tên người khác để hỏi lịch hẹn, When gửi yêu cầu, Then từ chối vì lý do bảo mật.
+- AC2: Given khách muốn xem lịch của mình, When yêu cầu, Then hướng dẫn vào `/tra-cuu` bằng mã lịch và 4 số cuối SĐT.
