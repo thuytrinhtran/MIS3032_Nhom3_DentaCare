@@ -23,5 +23,5 @@ Nhóm gồm 5 thành viên. Mỗi người đảm nhiệm một vai trò chung v
 - Các đầu việc được chia rõ người phụ trách và thời hạn; thành viên chịu trách nhiệm bàn giao sản phẩm đúng hạn hoặc thống nhất điều chỉnh với nhóm.
 - Thành viên review và hỗ trợ chéo khi công việc có liên quan hoặc phụ thuộc lẫn nhau.
 - Mỗi người tự ghi AI Usage Log trong suốt dự án và rà soát log trước các đợt báo cáo.
-- Nhóm thống nhất lịch họp vào Thứ 5 hàng tuần, trao đổi ở Zalo.
+- Nhóm thống nhất lịch họp vào Thứ 3 và 5 hàng tuần, trao đổi ở Zalo.
 

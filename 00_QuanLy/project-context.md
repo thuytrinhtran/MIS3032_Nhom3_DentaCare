@@ -1,6 +1,4 @@
 ﻿# DentaCare – Ngữ cảnh nghiệp vụ
-
-
 ## Doanh nghiệp
 
 DentaCare là phòng khám nha khoa có 4 bác sĩ; khách hiện đặt lịch qua điện thoại và thường quên lịch hẹn. Phòng khám hướng đến số hóa quản lý dịch vụ, lịch bác sĩ, đặt lịch, hồ sơ điều trị và thanh toán, cùng chatbot hỗ trợ đặt lịch và tra cứu bảng giá.
@@ -9,7 +7,7 @@ DentaCare là phòng khám nha khoa có 4 bác sĩ; khách hiện đặt lịch 
 
 - **Quản trị viên:** đăng nhập và quản lý tài khoản, quyền truy cập, dịch vụ cùng bảng giá.
 - **Lễ tân:** tiếp nhận yêu cầu và hỗ trợ quản lý lịch hẹn, đổi hoặc hủy lịch.
-- **Bác sĩ:** xem lịch làm việc, lịch hẹn được phân công và ghi nhận điều trị.
+- **Bác sĩ:** xem lịch làm việc, lịch hẹn được phân công.
 - **Bệnh nhân:** tra cứu dịch vụ, bảng giá, gửi yêu cầu đặt lịch và nhận nhắc lịch.
 
 ## Thuật ngữ
