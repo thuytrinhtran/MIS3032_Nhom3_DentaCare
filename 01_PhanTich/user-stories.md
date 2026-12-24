@@ -63,8 +63,8 @@ Là bệnh nhân (qua hỗ trợ của chatbox) hoặc lễ tân phòng khám (k
 
 - AC1 (Khách cũ): Given khách đã từng khám, When lễ tân nhập số điện thoại 10 số, Then tên khách hàng, Email (nếu có) và lịch sử hẹn gần nhất tự hiện. (`REQ-06`)
 - AC2 (Khách mới – phân luồng theo kênh đặt): (`REQ-06`, `REQ-08`, `BR-15`)
-  - Khi bệnh nhân tự đặt qua chatbox: lịch mới được chuyển cho lễ tân để lễ tân thực hiện việc đặt lịch mới.
-  - Khi lễ tân tạo trực tiếp lúc nghe điện thoại: sau khi kiểm tra không trùng giờ, lễ tân có thể chuyển thẳng sang `"Đã xác nhận"` và hệ thống gửi Email xác nhận luôn.
+  - Khi bệnh nhân đặt qua chatbox: yêu cầu được chuyển về danh sách **Yêu cầu đặt lịch từ chatbox** để lễ tân bấm tạo lịch mới.
+  - Khi lễ tân tạo lịch mới (từ điện thoại hoặc từ yêu cầu chatbox): hệ thống kiểm tra không trùng giờ, lưu khởi tạo ở trạng thái `"Chờ xác nhận"` và hiện popup có nút `"Xem & Xác nhận"` để lễ tân vào chi tiết đơn bấm xác nhận & gửi Email.
 - AC3 (Ngoài giờ làm): Given khung giờ được chọn nằm ngoài giờ làm việc hoặc rơi vào giờ nghỉ của bác sĩ, When bấm Lưu, Then hệ thống báo lỗi rõ ràng và không cho phép lưu lịch hẹn. (`REQ-07`, `BR-01`, `BR-04`, `BR-05`)
 - AC4 (Chống trùng giờ): Given bác sĩ A đã có lịch lúc `09:00–09:30` ngày 25/12 (ở trạng thái khác `"Đã hủy"`), When người dùng đặt lịch khác vào khung chồng lấn (ví dụ `09:20–09:50` ngày 25/12), Then hệ thống báo `"Bác sĩ đã có lịch trong khung giờ này, vui lòng chọn giờ hoặc bác sĩ khác"` và không lưu. (`REQ-07`, `BR-04`)
 - AC5 (Giải phóng chỗ khi hủy): Given bác sĩ A có lịch lúc `09:00–09:30` đã chuyển sang `"Đã hủy"`, When đặt lịch mới vào khung `09:00–09:30`, Then hệ thống cho phép đặt bình thường vì lịch `"Đã hủy"` không chiếm chỗ. (`REQ-07`, `BR-04`)
