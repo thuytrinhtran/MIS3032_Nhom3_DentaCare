@@ -111,7 +111,6 @@ Là bác sĩ phụ trách lượt khám, tôi muốn ghi lại kết quả khám
 ## US-M4-02 · Ghi nhận khoản đã thu tại quầy
 
 Là lễ tân, tôi muốn đối chiếu dịch vụ, số tiền và hình thức khách đã trả trước khi xác nhận để ghi nhận đúng khoản thu và tránh tạo hai phiếu cho cùng một hồ sơ.  
-Truy vết · REQ-13 · BR-20, BR-21 · NFR-04 · Đề xuất BR-24 đến BR-26.
 
 * **AC1 · Đối chiếu số tiền**  
   Given lịch DC-261225-021 đã Hoàn tất, hồ sơ HS-261225-001 đã Hoàn thành và chưa thanh toán, When lễ tân chọn Ghi nhận thanh toán trên dòng Lê Thảo ở màn 01, Then màn 03 mở trong mục Thanh toán, hiển thị đúng hai mã, bệnh nhân, bác sĩ, hai dịch vụ và tổng 600.000đ. Số tiền ghi nhận bằng toàn bộ tổng đã chốt. (`REQ-13`, `BR-20`)
