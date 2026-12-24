@@ -73,11 +73,10 @@ Là bệnh nhân (qua hỗ trợ của chatbox) hoặc lễ tân phòng khám (k
 **US-M3-02. Xem lịch chung, cập nhật trạng thái & xử lý lỗi lưu**  
 Là lễ tân, tôi muốn xem lịch hẹn theo từng bác sĩ (trong 4 bác sĩ) và theo trạng thái, đồng thời cập nhật trạng thái và xử lý lỗi lưu an toàn để điều phối phòng khám nhanh chóng, chính xác.
 
-- AC1 (Lọc lịch): Given màn hình Danh sách / Lịch cột 4 bác sĩ, When lễ tân chọn tab trạng thái `"Chờ xác nhận"` / `"Đã xác nhận"` hoặc lọc theo `"BS. Nguyễn Văn A"`, Then danh sách chỉ hiển thị các lịch hẹn khớp điều kiện. (`REQ-05`)
-- AC2 (Xác nhận lịch): Given lịch hẹn ở trạng thái `"Chờ xác nhận"`, When lễ tân bấm `"Xác nhận"` và hệ thống lưu thành công, Then trạng thái chuyển sang `"Đã xác nhận"`, lưu lại người thao tác + thời điểm thao tác và kích hoạt gửi Email xác nhận. (`REQ-08`, `BR-12`, `BR-15`)
-- AC3 (Lỗi lưu dữ liệu): Given lịch hẹn ở trạng thái `"Chờ xác nhận"`, When bấm `"Xác nhận"` nhưng lưu dữ liệu thất bại, Then giao diện **không** hiển thị `"Đã xác nhận"`, giữ nguyên `"Chờ xác nhận"`, báo lỗi tiếng Việt rõ ràng và **không** gửi Email xác nhận thành công. (`REQ-08`, `NFR-06`, `BR-15`)
-- AC4 (Quá giờ hẹn): Given lịch hẹn `"Đã xác nhận"` quá giờ hẹn 15 phút mà chưa check-in (`"Đã đến"`), Then giờ hẹn hiển thị màu đỏ kèm nhãn `"Quá giờ"` để lễ tân liên hệ khách; nếu chuyển sang `"Vắng mặt (Không đến)"` thì giải phóng khung giờ. (`REQ-08`, `BR-04`, `BR-16`)
-- AC5 (Hủy lịch bắt buộc lý do): Given lịch hẹn ở trạng thái `"Chờ xác nhận"` hoặc `"Đã xác nhận"`, When lễ tân bấm `"Hủy lịch"`, Then hệ thống bắt buộc nhập lý do hủy trước khi chuyển sang `"Đã hủy"`, lưu lịch sử (lý do, người thao tác, thời điểm) và giải phóng khung giờ của bác sĩ. (`REQ-08`, `BR-04`, `BR-12`, `BR-16`)
+- AC1 (Xác nhận lịch): Given lịch hẹn ở trạng thái `"Chờ xác nhận"`, When lễ tân bấm `"Xác nhận"` và hệ thống lưu thành công, Then trạng thái chuyển sang `"Đã xác nhận"`, lưu lại người thao tác + thời điểm thao tác và kích hoạt gửi Email xác nhận. (`REQ-08`, `BR-12`, `BR-15`)
+- AC2 (Lỗi lưu dữ liệu): Given lịch hẹn ở trạng thái `"Chờ xác nhận"`, When bấm `"Xác nhận"` nhưng lưu dữ liệu thất bại, Then giao diện **không** hiển thị `"Đã xác nhận"`, giữ nguyên `"Chờ xác nhận"`, báo lỗi tiếng Việt rõ ràng và **không** gửi Email xác nhận thành công. (`REQ-08`, `NFR-06`, `BR-15`)
+- AC3 (Quá giờ hẹn): Given lịch hẹn `"Đã xác nhận"` quá giờ hẹn 15 phút mà chưa check-in (`"Đã đến"`), Then giờ hẹn hiển thị màu đỏ kèm nhãn `"Quá giờ"` để lễ tân liên hệ khách; nếu chuyển sang `"Vắng mặt (Không đến)"` thì giải phóng khung giờ. (`REQ-08`, `BR-04`, `BR-16`)
+- AC4 (Hủy lịch bắt buộc lý do): Given lịch hẹn ở trạng thái `"Chờ xác nhận"` hoặc `"Đã xác nhận"`, When lễ tân bấm `"Hủy lịch"`, Then hệ thống bắt buộc nhập lý do hủy trước khi chuyển sang `"Đã hủy"`, lưu lịch sử (lý do, người thao tác, thời điểm) và giải phóng khung giờ của bác sĩ. (`REQ-08`, `BR-04`, `BR-12`, `BR-16`)
 
 **US-M3-03. Gửi Email xác nhận & nhắc lịch (tiếng Việt có dấu)**  
 Là khách hàng, tôi muốn nhận Email xác nhận và Email nhắc lịch bằng tiếng Việt có dấu để nắm rõ thông tin hẹn và không bị quên ngày giờ khám.
