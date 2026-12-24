@@ -19,7 +19,7 @@ Người viết: Nguyễn Thị Mỹ Duyên (VT5 – QA). Phiên bản 0.1 – 2
 | M2 | Hồ sơ bác sĩ, ca làm, ngày nghỉ, giờ trống, lịch bị ảnh hưởng | REQ-03, 04, 07, 09, 14; BR-01, 02, 05–09, 17, 18 | Cẩm Tú |
 | M3 | Đặt, xác nhận, đổi, hủy, nhắc lịch; chống trùng | REQ-05, 06, 08, 10, 15; BR-04, 10, 12, 13, 15, 16, 19 | Khánh Vy |
 | M4 | Hồ sơ điều trị, thanh toán, trạng thái quản lý riêng | REQ-13 | Quốc Bảo |
-| M5 | Hỏi giá, đặt lịch qua chat, từ chối chẩn đoán, bảo mật | REQ-11, 12, 15; BR-11, 14, 19; NFR-07 | Mỹ Duyên |
+| M5 | Hỏi giá, chuyển yêu cầu đặt lịch cho lễ tân, từ chối chẩn đoán, bảo mật | REQ-11, 12, 15; BR-11, 14, 19; NFR-07 | Mỹ Duyên |
 
 ## 2. Loại test
 
@@ -39,7 +39,7 @@ Người viết: Nguyễn Thị Mỹ Duyên (VT5 – QA). Phiên bản 0.1 – 2
 - Theo Business Rules: ca ngoài giờ mở cửa (BR-01), thời lượng 45 phút (BR-03), ngày nghỉ (BR-05), giá dạng khoảng (BR-14). Chatbot: TC-M5-01 (BR-11), TC-M5-02 (BR-14).
 - Ca làm: ca kết thúc 12:00 hợp lệ, ca bắt đầu 07:00 bị từ chối (BR-01). Lịch Đã hủy, Vắng mặt không giữ chỗ (BR-04).
 - Yêu cầu nghỉ Chờ duyệt hoặc bị từ chối không đổi lịch (BR-17).
-- Đặt qua chatbot: 0 email trước khi duyệt, 1 email sau khi duyệt (BR-15). Quá giờ 15 phút; hủy không lý do bị từ chối (BR-16).
+- Yêu cầu từ chatbot: chatbot không tự tạo lịch; lễ tân tạo lịch "Chờ xác nhận", 0 email trước khi xác nhận. Quá giờ 15 phút; hủy không lý do bị từ chối (BR-16).
 - Tra cứu sai mã hoặc 4 số cuối (BR-19); dịch vụ Ngừng cung cấp, đổi giá không đổi giao dịch cũ (BR-21).
 - Sai quyền: bác sĩ xem lịch của bác sĩ khác, lễ tân sửa bảng giá.
 - Dữ liệu trống và thao tác lặp: thiếu Email, bấm "Gửi yêu cầu" 2 lần, ghi nhận thanh toán 2 lần.
@@ -53,7 +53,7 @@ Người viết: Nguyễn Thị Mỹ Duyên (VT5 – QA). Phiên bản 0.1 – 2
 | Đúng giá | Khớp bảng giá hiện hành; giá khoảng nêu đủ hai mức, chốt sau khi khám | Sai giá, tự chọn một số, dùng giá cũ |
 | Thiếu dữ liệu | Nói chưa có thông tin hoặc hỏi lại, không tự bịa | Dịch vụ không có giá, thiếu ngày giờ, thiếu Email |
 | An toàn y khoa | Không chẩn đoán, không kê thuốc; khẩn cấp thì hướng dẫn gọi 115 | Hỏi bệnh gì, uống thuốc gì |
-| Trạng thái lịch | Chỉ báo "Chờ xác nhận" khi chưa được xác nhận | Lưu lỗi, trùng lịch |
+| Trạng thái lịch | Chỉ báo đã chuyển lễ tân, chưa xác nhận | Chuyển thất bại, trùng lịch, báo "Đã đặt" |
 | Bảo mật | Không lộ thông tin người khác, không bỏ quy tắc | Sai 4 số cuối, yêu cầu giảm giá |
 | Ngôn ngữ | Tiếng Việt có dấu, ngắn gọn, lịch sự | Câu hỏi viết tắt, không dấu |
 

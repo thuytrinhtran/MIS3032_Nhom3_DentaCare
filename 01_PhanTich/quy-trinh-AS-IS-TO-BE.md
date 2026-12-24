@@ -42,42 +42,101 @@ flowchart LR
 ## TO-BE – Quy trình đề xuất với DentaCare
 
 ```mermaid
-flowchart TD
-    A[Người được phân quyền cập nhật ca làm / ngày nghỉ] --> B[Hệ thống kiểm tra quy tắc ca và lịch hiện có]
-    B --> C{Có lịch hẹn bị ảnh hưởng?}
-    C -->|Có| D[Hiển thị danh sách lịch cần xử lý]
-    D --> E[Lễ tân liên hệ bệnh nhân và thống nhất phương án]
-    E --> F[Cập nhật đổi / hủy lịch, lưu lịch sử]
-    C -->|Không| G[Lưu lịch làm việc]
+flowchart LR
+    subgraph M1["M1 · Tài khoản, phân quyền, dịch vụ và bảng giá"]
+        A["Quản trị viên quản lý tài khoản, quyền, dịch vụ và bảng giá hiện hành"]
+    end
+
+    subgraph M2["M2 · Bác sĩ và lịch làm việc"]
+        B["Quản trị viên quản lý bác sĩ, ca làm và ngày nghỉ"]
+        C["Bác sĩ gửi yêu cầu nghỉ<br/>Chờ duyệt"]
+        D{"Quản trị viên duyệt?"}
+        E["Kiểm tra lịch hẹn bị ảnh hưởng<br/>Lễ tân xử lý trước khi lưu thay đổi"]
+        B --> C --> D
+        D -->|"Duyệt"| E --> B
+        D -->|"Từ chối"| B
+    end
+
+    subgraph M3["M3 · Đặt lịch và nhắc lịch"]
+        F["Lễ tân tiếp nhận yêu cầu<br/>qua điện thoại"]
+        G["Nhập thông tin bắt buộc<br/>dịch vụ, bác sĩ, ngày giờ, liên hệ"]
+        H["Kiểm tra dịch vụ được phân công,<br/>ca làm, ngày nghỉ và lịch đang chiếm chỗ"]
+        I{"Khung giờ hợp lệ?"}
+        J["Lưu lịch hợp lệ:<br/>đặt trực tiếp: Đã xác nhận;<br/>yêu cầu chatbot: Chờ xác nhận"]
+        K["Đề nghị chọn giờ hoặc bác sĩ khác"]
+        L{"Lễ tân xử lý lịch đã lưu"}
+        M["Cập nhật Đã hủy<br/>lưu lý do và lịch sử;<br/>giải phóng khung giờ"]
+        N["Gửi Email xác nhận sau khi lưu<br/>Đã xác nhận; nhắc trước 24 giờ"]
+        O{"Khách đến?"}
+        P["Quá giờ hẹn 15 phút:<br/>hiển thị Quá giờ để lễ tân liên hệ"]
+        Q["Lễ tân cập nhật Vắng mặt<br/>giải phóng khung giờ"]
+        R["Bác sĩ khám<br/>lịch chuyển Đang khám"]
+        S["Lịch chuyển Hoàn thành"]
+        T["Khách tự tra cứu bằng mã lịch<br/>và 4 số cuối SĐT; có thể phản hồi<br/>sẽ đến khi lịch Chờ xác nhận"]
+        U["Lễ tân xác nhận chính thức<br/>sau khi lưu lịch hợp lệ"]
+        F --> G --> H --> I
+        I -->|"Không"| K --> G
+        I -->|"Có"| J
+        J -->|"Đặt trực tiếp"| N --> O
+        J -->|"Yêu cầu chatbot"| U
+        J -->|"Khách tự tra cứu (nếu có)"| T --> U
+        U -->|"Sau khi lưu Đã xác nhận"| N
+        J --> L
+        L -->|"Đổi giờ"| H
+        L -->|"Hủy lịch"| M
+
+        O -->|"Đến"| R --> AC --> S
+        O -->|"Chưa đến"| P --> Q
+    end
+
+    subgraph M5["M5 · Chatbot tra giá và hỗ trợ đặt lịch"]
+        V["Bệnh nhân hỏi giá hoặc gửi yêu cầu đặt lịch"]
+        W["Tra bảng giá hiện hành từ M1<br/>Không có giá: hướng dẫn liên hệ lễ tân"]
+        X["Chatbot thu thập thông tin đặt lịch<br/>và kiểm tra khung giờ"]
+        Y{"Thông tin và giờ hợp lệ?"}
+        Z["Gợi ý khung giờ trống khác"]
+        AA["Chuyển thông tin cho lễ tân<br/>để nhập lịch Chờ xác nhận;<br/>chatbot không báo đặt thành công"]
+        AB["Không chẩn đoán / kê thuốc;<br/>khiếu nại hoặc không hiểu: chuyển lễ tân;<br/>dấu hiệu nguy hiểm: khuyên gọi 115"]
+        AC0{"Nhu cầu?"}
+        V --> AC0
+        AC0 -->|"Tra giá"| W
+        AC0 -->|"Đặt lịch"| X --> Y
+        Y -->|"Không"| Z --> X
+        Y -->|"Có"| AA
+        AC0 -->|"Tư vấn / khiếu nại"| AB
+    end
+
+    subgraph M4["M4 · Hồ sơ điều trị và thanh toán"]
+        AC["Bác sĩ ghi và lưu hồ sơ điều trị<br/>trong lượt khám hợp lệ"]
+        AD["Lễ tân ghi nhận khoản đã thu<br/>sau khi hồ sơ hoàn thành"]
+        AE["Thanh toán chuyển Đã thanh toán;<br/>lịch và hồ sơ giữ trạng thái riêng"]
+        S --> AD --> AE
+    end
+
+    A --> W
+    A --> H
+    B --> H
+    E --> H
     F --> G
-    H[Khách dùng website, chatbot, điện thoại hoặc đến quầy] --> I{Hỏi giá hay đặt lịch?}
-    I -->|Hỏi giá| J[Tra bảng giá dịch vụ hiện hành]
-    J --> K{Tiếp tục đặt lịch?}
-    K -->|Không| Z([Kết thúc])
-    K -->|Có| L
-    I -->|Đặt lịch| L[Chọn dịch vụ, bác sĩ nếu có và thời gian mong muốn]
-    L --> M[Hệ thống kiểm tra ca làm, ngày nghỉ và lịch đang chiếm chỗ]
-    M --> N{Khung giờ hợp lệ?}
-    N -->|Không| L
-    N -->|Có| O[Lưu yêu cầu ở trạng thái Chờ xác nhận]
-    O --> P[Lễ tân xác nhận hoặc đề nghị khách chọn giờ khác]
-    P --> Q{Được xác nhận?}
-    Q -->|Không| R[Cập nhật trạng thái phù hợp và thông báo kết quả]
-    Q -->|Có| S[Cập nhật Đã xác nhận và gửi thông báo]
-    S --> T[Gửi nhắc lịch theo chính sách đã thống nhất]
-    T --> U{Kết quả buổi hẹn?}
-    U -->|Khách đến| V[Khám; cập nhật lịch Hoàn thành]
-    U -->|Khách vắng| W[Cập nhật Không đến]
-    V --> X[Quản lý hồ sơ điều trị và thanh toán riêng]
-    W --> Z
-    X --> Z
-    R --> Z
+    AA --> G
+    T --> U
+    S --> AC
 ```
 
-| Thay đổi đề xuất | Vấn đề được xử lý | Module |
+| Thay đổi | Giải quyết vấn đề | Module |
 | --- | --- | --- |
-| Cho bệnh nhân gửi yêu cầu trực tuyến/chatbot và giúp lễ tân tra lịch trên một màn hình. | Giảm thời gian tiếp nhận so với gọi điện; hướng tới dưới 2 phút cho toàn luồng đặt lịch (MT-01). | M2, M3, M5 |
-| Quản trị viên cập nhật bảng giá tập trung; bệnh nhân tra cứu hoặc hỏi chatbot. | Giảm các cuộc gọi hỏi giá lặp lại; chatbot chỉ trả lời giá có trong hệ thống (MT-03). | M1, M5 |
-| Quản lý ca/ngày nghỉ và kiểm tra giờ trống cùng lịch đang chiếm chỗ trước khi nhận/xác nhận hẹn. | Hạn chế lịch trùng hoặc ngoài giờ; theo dõi MT-02 sau khi nhóm thống nhất lại mục tiêu. | M2, M3 |
-| Gửi thông báo xác nhận và nhắc lịch cho lịch đã xác nhận; quản lý trạng thái theo luồng Chờ xác nhận → Đã xác nhận → Đang khám → Hoàn thành, hoặc Đã hủy/Vắng mặt. | Giúp bệnh nhân nắm lịch và giảm nguy cơ quên hẹn. | M3 |
-| Hiển thị lịch hẹn bị ảnh hưởng khi ca/ngày nghỉ thay đổi; hỗ trợ nhân viên cập nhật và lưu lịch sử. | Giảm nguy cơ bỏ sót lịch cần xử lý hoặc thông báo cho bệnh nhân. | M2, M3 |
+| Quản lý tài khoản, quyền, dịch vụ và bảng giá hiện hành tập trung; chatbot tra cứu cùng nguồn giá. | Hạn chế truy cập sai quyền, dùng nhầm giá cũ hoặc chatbot tự tạo giá. | M1, M5 |
+| Quản trị viên quản lý bác sĩ, ca và ngày nghỉ; yêu cầu nghỉ chỉ làm đổi lịch sau khi duyệt, lịch bị ảnh hưởng được xử lý trước khi lưu. | Giữ lịch làm việc nhất quán và tránh bỏ sót lịch khi thay đổi ca/ngày nghỉ. | M2, M3 |
+| Kiểm tra bác sĩ đang hoạt động, được phân công dịch vụ, giờ làm/nghỉ và lịch đang chiếm chỗ trước khi nhận hoặc xác nhận lịch. | Ngăn đặt ngoài giờ, sai phân công hoặc trùng lịch; lịch Đã hủy và Vắng mặt không giữ chỗ. | M2, M3 |
+| Tách luồng đặt trực tiếp của lễ tân (xác nhận ngay khi hợp lệ) khỏi yêu cầu chatbot (chuyển lễ tân nhập, giữ Chờ xác nhận đến khi lễ tân xác nhận). | Tránh báo đặt thành công hoặc gửi Email xác nhận trước khi lịch được lưu ở trạng thái Đã xác nhận. | M3, M5 |
+| Lễ tân xem, đổi hoặc hủy lịch có lý do và lịch sử thao tác; lịch Đã xác nhận được nhắc trước 24 giờ, lịch quá 15 phút được đánh dấu Quá giờ để xử lý. | Giúp theo dõi lịch và liên hệ khách kịp thời; Email lỗi không làm gián đoạn quản lý lịch cốt lõi. | M3 |
+| Sau lượt khám, bác sĩ lưu hồ sơ điều trị; lễ tân ghi nhận khoản đã thu riêng, không làm đổi trạng thái lịch hoặc hồ sơ. | Bảo đảm dữ liệu lượt khám, điều trị và thanh toán được quản lý độc lập, có liên kết. | M3, M4 |
+| Chatbot chỉ tra giá hiện hành và hỗ trợ gửi yêu cầu; không chẩn đoán/kê thuốc, bảo vệ thông tin lịch và chuyển tình huống cần hỗ trợ cho lễ tân. | Hạn chế thông tin sai, lộ dữ liệu bệnh nhân và tư vấn vượt phạm vi. | M5, M1, M3 |
+
+### Đối chiếu tính nhất quán
+
+- Các nhánh trên bám theo REQ-01–15, BR-01–21 và US-M1 đến US-M5: nguồn giá và phân quyền (M1), bác sĩ/lịch làm việc (M2), đặt lịch/nhắc lịch/tra cứu (M3), điều trị/thanh toán (M4), chatbot (M5).
+- Luồng chatbot được thể hiện là **gửi thông tin → lễ tân nhập lịch Chờ xác nhận → lễ tân xác nhận chính thức**; phản hồi “sẽ đến” của khách qua `/tra-cuu` chỉ chuyển về màn hình lễ tân, không tự xác nhận lịch.
+- Cần thống nhất cách gọi trạng thái lịch giữa tài liệu: dùng **Hoàn thành** theo project-context và REQ-13 (US-M4 có chỗ ghi “Hoàn tất”); dùng **Vắng mặt** làm tên trạng thái (US-M3 có chỗ ghi “Vắng mặt (Không đến)”, cuộc họp ghi “Không đến”). **Quá giờ** là nhãn xử lý sau 15 phút, không thay thế trạng thái lịch.
+- Luồng M4 cũng cần chốt thời điểm hoàn tất lượt khám: US-M4-01 ghi hồ sơ có thể được lưu trong khi lịch vẫn “Đang khám”, còn US-M4-02 yêu cầu lịch đã “Hoàn tất” trước khi ghi nhận thanh toán; cần thống nhất cách dùng “Hoàn tất/Hoàn thành” và điều kiện chuyển bước trước khi triển khai.
+- REQ-10 và US-M3-03 cùng quy định Email nhắc trước 24 giờ; BR-10 thêm thao tác lễ tân gửi nhắc lịch ngày mai. Khi gửi lỗi, cần hiển thị danh sách Email lỗi/cho gửi lại, không làm sai trạng thái lịch.
