@@ -61,11 +61,7 @@ flowchart LR
     H --> I[Lễ tân tiếp nhận thông tin]
     B -->|Điện thoại hoặc tại quầy| I
     I --> J[Nhập thông tin đặt lịch]
-    J --> K[Hệ thống kiểm tra dịch vụ, thời lượng, bác sĩ được phân công, ca làm, ngày nghỉ và lịch hẹn hiện có]
-    K --> L{Khung giờ hợp lệ?}
-    L -->|Không| M[Lễ tân trao đổi với bệnh nhân để chọn giờ khác]
-    M --> J
-    L -->|Có| N[Lễ tân tạo lịch hẹn Đã xác nhận]
+    J --> N[Lễ tân tạo lịch hẹn Đã xác nhận]
     N --> O[Hệ thống gửi Email xác nhận lịch]
     O --> P[Gửi Email nhắc lịch trước 24 giờ]
     P --> Q{Bệnh nhân đến khám?}
