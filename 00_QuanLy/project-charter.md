@@ -21,7 +21,7 @@
 | Mã | Mục tiêu | Chỉ số | Hiện tại | Đích đề xuất |
 |---|---|---|---|---|
 | MT-01 | Rút ngắn thời gian đặt lịch khám | Thời gian trung bình tạo một lịch hẹn | 8-10 phút | Dưới 2 phút |
-| MT-02 | Hạn chế trùng lịch khám của bác sĩ | Số lịch khám đã xác nhận bị trùng thời gian trên cùng bác sĩ | 3-5% | Dưới 7% |
+| MT-02 | Hạn chế trùng lịch khám của bác sĩ | Số lịch khám đã xác nhận bị trùng thời gian trên cùng bác sĩ | 3-5% | Giảm còn 0% |
 | MT-03 | Giảm công sức trả lời câu hỏi về bảng giá | Số cuộc gọi hỏi giá mỗi ngày | 8-12 cuộc gọi/ngày | Giảm ít nhất 50% so với hiện trạng |
 | MT-04 | Quản lý đầy đủ hồ sơ điều trị và thanh toán | Tỷ lệ lượt khám hoàn tất được ghi nhận đầy đủ hồ sơ điều trị và thông tin thanh toán theo quy định | 70%-80% | 100% |
 
