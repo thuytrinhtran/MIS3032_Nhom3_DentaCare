@@ -22,8 +22,7 @@ Người viết: VT3 - Trương Hoàng Khánh Vy (UI/UX + Frontend).
 | 8 | **Lịch hẹn quá giờ (> 15 phút chưa check-in)** | `/quan-ly/lich-hen/qua-gio` | Lễ tân | **M3 (VT3)** |
 | 9 | **Chi tiết lịch hẹn & Email** (kèm Rỗng, Lỗi tải) | `/quan-ly/lich-hen/{ma}` | Lễ tân, Bác sĩ | **M3 (VT3)** |
 | 10 | Hồ sơ điều trị & Thanh toán | `/quan-ly/ho-so` | Bác sĩ, Lễ tân | M4 (VT4) |
-| 11 | **Khách tra cứu & Xác nhận lịch** | `/tra-cuu` | Khách hàng | **M3 (VT3)** |
-| 12 | Chatbot hỗ trợ đặt lịch & bảng giá | `/tro-ly` | Khách hàng | M5 (VT5) |
+| 11| Chatbot hỗ trợ đặt lịch & bảng giá | `/tro-ly` | Khách hàng | M5 (VT5) |
 
 
 ## Thay đổi sau góp ý 
