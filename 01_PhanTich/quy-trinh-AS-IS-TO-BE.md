@@ -41,36 +41,43 @@ flowchart LR
 ## TO-BE – Quy trình đề xuất với DentaCare
 
 ```mermaid
-flowchart TD
-    A[Người được phân quyền cập nhật ca làm / ngày nghỉ] --> B[Hệ thống kiểm tra quy tắc ca và lịch hiện có]
-    B --> C{Có lịch hẹn bị ảnh hưởng?}
-    C -->|Có| D[Hiển thị danh sách lịch cần xử lý]
-    D --> E[Lễ tân liên hệ bệnh nhân và thống nhất phương án]
-    E --> F[Cập nhật đổi / hủy lịch, lưu lịch sử]
-    C -->|Không| G[Lưu lịch làm việc]
-    F --> G
-    H[Khách dùng website, chatbot, điện thoại hoặc đến quầy] --> I{Hỏi giá hay đặt lịch?}
-    I -->|Hỏi giá| J[Tra bảng giá dịch vụ hiện hành]
-    J --> K{Tiếp tục đặt lịch?}
-    K -->|Không| Z([Kết thúc])
-    K -->|Có| L
-    I -->|Đặt lịch| L[Chọn dịch vụ, bác sĩ nếu có và thời gian mong muốn]
-    L --> M[Hệ thống kiểm tra ca làm, ngày nghỉ và lịch đang chiếm chỗ]
-    M --> N{Khung giờ hợp lệ?}
-    N -->|Không| L
-    N -->|Có| O[Lưu yêu cầu ở trạng thái Chờ xác nhận]
-    O --> P[Lễ tân xác nhận hoặc đề nghị khách chọn giờ khác]
-    P --> Q{Được xác nhận?}
-    Q -->|Không| R[Cập nhật trạng thái phù hợp và thông báo kết quả]
-    Q -->|Có| S[Cập nhật Đã xác nhận và gửi thông báo]
-    S --> T[Gửi nhắc lịch theo chính sách đã thống nhất]
-    T --> U{Kết quả buổi hẹn?}
-    U -->|Khách đến| V[Khám; cập nhật lịch Hoàn thành]
-    U -->|Khách vắng| W[Cập nhật Không đến]
-    V --> X[Quản lý hồ sơ điều trị và thanh toán riêng]
+flowchart LR
+    NA[Bác sĩ gửi yêu cầu nghỉ] --> NB[Hệ thống ghi nhận yêu cầu Chờ duyệt; lịch hiện tại giữ nguyên]
+    NB --> NC{Quản trị viên duyệt?}
+    NC -->|Thông qua| ND[Hiển thị danh sách lịch cần xử lý]
+    ND --> NE[Lễ tân liên hệ bệnh nhân và thống nhất phương án]
+    NE --> NF[Cập nhật đổi / hủy lịch, lưu lịch sử]
+    NC -->|Từ chối| NG[Lưu lịch làm việc]
+    NF --> NG
+
+    A[Bệnh nhân có nhu cầu đặt lịch] --> B{Hình thức đặt lịch?}
+    B -->|Chatbot| C[Chatbot thu thập họ tên, SĐT, Email, dịch vụ, bác sĩ và ngày giờ mong muốn]
+    C --> D{Khung giờ hợp lệ?}
+    D -->|Không| E[Chatbot gợi ý khung giờ khác]
+    E --> F[Bệnh nhân chọn lại khung giờ]
+    F --> D
+    D -->|Có| G[Bệnh nhân xác nhận gửi yêu cầu]
+    G --> H[Chatbot chuyển yêu cầu cho lễ tân]
+    H --> I[Lễ tân tiếp nhận thông tin]
+    B -->|Điện thoại hoặc tại quầy| I
+    I --> J[Nhập thông tin đặt lịch]
+    J --> K[Hệ thống kiểm tra dịch vụ, thời lượng, bác sĩ được phân công, ca làm, ngày nghỉ và lịch hẹn hiện có]
+    K --> L{Khung giờ hợp lệ?}
+    L -->|Không| M[Lễ tân trao đổi với bệnh nhân để chọn giờ khác]
+    M --> J
+    L -->|Có| N[Lễ tân tạo lịch hẹn Đã xác nhận]
+    N --> O[Hệ thống gửi Email xác nhận lịch]
+    O --> P[Gửi Email nhắc lịch trước 24 giờ]
+    P --> Q{Bệnh nhân đến khám?}
+    Q -->|Có| R[Bác sĩ khám và ghi nhận hồ sơ điều trị]
+    Q -->|Chưa đến sau 15 phút| S[Lễ tân liên hệ bệnh nhân]
+    S --> T{Bệnh nhân tiếp tục đến?}
+    T -->|Có| R
+    T -->|Không| U[Cập nhật Vắng mặt]
+    R --> V[Hoàn tất lượt khám và hồ sơ điều trị]
+    V --> W[Lễ tân ghi nhận thanh toán]
+    U --> Z([Kết thúc])
     W --> Z
-    X --> Z
-    R --> Z
 ```
 
 | Thay đổi đề xuất | Vấn đề được xử lý | Module |
