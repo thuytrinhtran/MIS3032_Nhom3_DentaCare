@@ -33,16 +33,27 @@
 **US-M2-01.** Là quản trị viên, tôi muốn quản lý thông tin cơ bản và trạng thái làm việc của 4 bác sĩ, để dữ liệu bác sĩ luôn đầy đủ, chính xác và không làm mất lịch sử lịch hẹn cũ.
 - **AC1:** Given hệ thống có danh sách 4 bác sĩ, When quản trị viên thêm mới hoặc cập nhật thông tin bác sĩ (họ tên, số điện thoại, chuyên môn nếu có, trạng thái làm việc "Đang làm việc" / "Ngừng hoạt động") và lưu hợp lệ, Then hệ thống lưu và hiển thị đúng thông tin đã nhập trên danh sách bác sĩ (REQ-03).
 - **AC2:** Given bác sĩ A đã từng có lịch hẹn trong hệ thống, When quản trị viên thực hiện thao tác ngừng hoạt động bác sĩ A, Then hệ thống không xóa vĩnh viễn hồ sơ bác sĩ A mà chỉ chuyển trạng thái làm việc sang "Ngừng hoạt động", đồng thời bảo toàn lịch sử lịch hẹn cũ (REQ-03, BR-08).
+- **AC3:** Given quản trị viên đang thêm hoặc sửa hồ sơ bác sĩ, When nhập số điện thoại không đúng định dạng rồi lưu, Then hệ thống báo lỗi tại trường số điện thoại, không lưu thay đổi và giữ lại dữ liệu đã nhập để quản trị viên sửa (REQ-03).
+- **AC4:** Given quản trị viên chọn ngừng hoạt động một bác sĩ, When hệ thống yêu cầu xác nhận và quản trị viên xác nhận, Then trạng thái bác sĩ chuyển thành "Ngừng hoạt động", hồ sơ không bị xóa và lịch hẹn cũ vẫn được giữ (REQ-03, BR-08).
 
 **US-M2-02.** Là bác sĩ, tôi muốn xem lịch làm việc cá nhân theo ngày/tuần, bao gồm các khung giờ làm việc, ngày nghỉ và lịch hẹn của mình, để chủ động sắp xếp thời gian và chuẩn bị cho các lịch khám.
 - **AC1:** Given bác sĩ A có lịch làm việc ngày 25/12/2026 (08:00–12:00 và 13:30–17:00), trong đó có 2 lịch hẹn lúc 09:00 và 14:00, When bác sĩ A xem lịch cá nhân ngày 25/12/2026, Then hệ thống hiển thị đúng 2 khung giờ làm việc và 2 lịch hẹn của bác sĩ A kèm trạng thái, không hiển thị lịch hẹn của các bác sĩ khác (REQ-14, BR-18).
 - **AC2:** Given bác sĩ A có lịch làm việc ngày 28, 29 và 31/12/2026, đồng thời đã được quản trị viên ghi nhận nghỉ ngày 30/12/2026, When bác sĩ A xem lịch tuần từ 28/12/2026 đến 02/01/2027, Then hệ thống hiển thị lịch làm việc của 3 ngày 28, 29, 31/12 và ngày 30/12 có trạng thái "Nghỉ" (REQ-14, BR-05).
+- **AC3:** Given bác sĩ A chưa có ca làm, ngày nghỉ hoặc lịch hẹn trong ngày/tuần được chọn, When bác sĩ A mở lịch cá nhân, Then hệ thống hiển thị trạng thái lịch trống rõ ràng (REQ-14, BR-18).
+- **AC4:** Given hệ thống không tải được lịch cá nhân, When bác sĩ A mở lịch theo ngày hoặc tuần, Then hệ thống báo lỗi rõ ràng và cho phép tải lại, không hiển thị dữ liệu cũ như lịch hiện tại (REQ-14, BR-18).
+
 
 
 **US-M2-03.** Là bác sĩ, tôi muốn gửi yêu cầu báo nghỉ (nghỉ cả ngày hoặc theo khung giờ) và theo dõi trạng thái xử lý, để quản trị viên nắm được thông tin và kịp thời sắp xếp lại lịch làm việc, lịch hẹn.
 - **AC1:** Given bác sĩ A có lịch làm việc ngày 25/12/2026 (08:00–12:00 và 13:30–17:00), When bác sĩ A gửi yêu cầu nghỉ cả ngày hoặc nghỉ theo khung giờ 13:30–17:00 kèm lý do (nếu có), Then hệ thống ghi nhận yêu cầu ở trạng thái "Chờ duyệt", đồng thời lịch làm việc hiện tại chưa thay đổi (REQ-04, BR-17).
-- **AC2:** Given bác sĩ A đã gửi yêu cầu nghỉ ngày 25/12/2026 ở trạng thái "Chờ duyệt", When bác sĩ A xem danh sách yêu cầu báo nghỉ của mình, Then hệ thống hiển thị đúng ngày nghỉ, phạm vi nghỉ, lý do (nếu có) và trạng thái "Chờ duyệt" (REQ-04, BR-17).
-- **AC3:** Given yêu cầu nghỉ ngày 25/12/2026 của bác sĩ A đang ở trạng thái "Chờ duyệt", When quản trị viên từ chối yêu cầu, Then hệ thống cập nhật trạng thái yêu cầu thành "Từ chối", giữ nguyên lịch làm việc và các lịch hẹn hiện tại của bác sĩ A (REQ-04, BR-17).
+- **AC2:** Given bác sĩ A đã gửi yêu cầu báo nghỉ, When bác sĩ A xem danh sách yêu cầu của mình, Then hệ thống hiển thị ngày nghỉ, phạm vi nghỉ, lý do (nếu có) và trạng thái; nếu chưa gửi yêu cầu nào thì hiển thị trạng thái danh sách trống (REQ-04, BR-17).
+- **AC3:** Given bác sĩ A đã nhập thông tin yêu cầu báo nghỉ, When hệ thống không lưu được yêu cầu, Then hệ thống báo lỗi rõ ràng, không hiển thị yêu cầu như đã gửi và giữ lại dữ liệu đã nhập để thử lại (REQ-04, BR-17).
+
+**US-M2-04.** Là quản trị viên, tôi muốn xem và xử lý các yêu cầu báo nghỉ của bác sĩ, để cập nhật lịch làm việc chính xác và biết những lịch hẹn nào bị ảnh hưởng.
+- **AC1:** Given quản trị viên mở danh sách yêu cầu báo nghỉ, Then hệ thống hiển thị bác sĩ, ngày nghỉ, phạm vi nghỉ, lý do (nếu có) và trạng thái; nếu chưa có yêu cầu thì hiển thị trạng thái danh sách trống (REQ-04, BR-17).
+- **AC2:** Given yêu cầu đang ở trạng thái "Chờ duyệt", When quản trị viên từ chối yêu cầu và thao tác lưu thành công, Then hệ thống cập nhật trạng thái thành "Từ chối", giữ nguyên lịch làm việc và các lịch hẹn hiện tại của bác sĩ (REQ-04, BR-17).
+- **AC3** Given yêu cầu đang ở trạng thái "Chờ duyệt", When thao tác từ chối không lưu được, Then hệ thống báo lỗi rõ ràng, yêu cầu vẫn ở trạng thái "Chờ duyệt" và lịch làm việc cùng lịch hẹn không thay đổi (REQ-04, BR-17).
+
 
 
 ## M3 – Đặt lịch và nhắc lịch (Vy)
