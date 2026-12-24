@@ -4,7 +4,7 @@ Người viết: Trần Cẩm Tú (BA). Code áp dụng ở cột cuối; mỗi 
 
 | Mã | Quy tắc | Ví dụ | Áp dụng trong code | Test |
 | --- | --- | --- | --- | --- |
-| BR-01 | Ca làm nằm trong giờ mở cửa 08:00–12:00 hoặc 13:30–20:00, thứ Hai đến thứ Bảy. | Ca 07:00–12:00 bị từ chối. | kiemTraCa | TC-M2-01 |
+| BR-01 | Ca làm nằm trong giờ mở cửa 08:00–12:00 hoặc 13:30–17:00, thứ Hai đến thứ Bảy. | Ca 07:00–12:00 bị từ chối. | kiemTraCa | TC-M2-01 |
 | BR-02 | Hai ca của cùng bác sĩ trong một ngày không chồng nhau. | Đã có 08:00–12:00 thì không thêm được 11:00–13:00. | kiemTraCa | TC-M2-02 |
 | BR-03 | Thời lượng dịch vụ là bội số của 30 phút . | Khám 30, cạo vôi 30, trám 60 phút. | `src/lib/lich.ts` | TC-M2-03 |
 | BR-04 | Giờ trống phải liền mạch trong một ca và không đè lịch đang giữ chỗ (mọi trạng thái trừ Đã hủy và Vắng mặt). | Ca 08:00–12:00, đã đặt 09:00–09:30, trám 60 phút: còn 08:00, 09:30, 10:00, 10:30, 11:00. | tinhGioTrong | TC-M2-04 |
