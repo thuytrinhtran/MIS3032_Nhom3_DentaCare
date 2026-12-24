@@ -1,0 +1,419 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS TOÀN DỰ ÁN (M1 - M5)
+// ==========================================
+
+enum VaiTro {
+  QUAN_TRI_VIEN
+  LE_TAN
+  BAC_SI
+  BENH_NHAN // [GIẢ ĐỊNH] Dự phòng nếu bệnh nhân có tài khoản đăng nhập ở bản mở rộng
+}
+
+enum TrangThaiTaiKhoan {
+  HOAT_DONG
+  BI_KHOA
+}
+
+enum LoaiGia {
+  CO_DINH
+  KHOANG_GIA
+}
+
+enum TrangThaiDichVu {
+  DANG_CUNG_CAP
+  NGUNG_CUNG_CAP
+}
+
+enum TrangThaiBacSi {
+  DANG_LAM_VIEC
+  NGUNG_HOAT_DONG
+}
+
+enum PhamViNghi {
+  CA_NGAY
+  THEO_KHUNG_GIO
+}
+
+enum TrangThaiYeuCauNghi {
+  CHO_DUYET
+  DA_DUYET
+  TU_CHOI
+}
+
+enum KenhDatLich {
+  TRANG_DAT_LICH
+  CHATBOT
+  LE_TAN
+  VANG_LAI
+}
+
+// Trạng thái lịch hẹn tạm dùng chờ nhóm xác nhận chính thức:
+// Chờ xác nhận -> Đã xác nhận -> Đã đến -> Đang khám -> Hoàn tất; ngoài ra Đã hủy, Vắng mặt
+enum TrangThaiLichHen {
+  CHO_XAC_NHAN
+  DA_XAC_NHAN
+  DA_DEN
+  DANG_KHAM
+  HOAN_TAT
+  DA_HUY
+  VANG_MAT
+}
+
+enum HanhDongLichHen {
+  TAO_MOI
+  XAC_NHAN
+  DOI_GIO
+  CHECK_IN
+  BAT_DAU_KHAM
+  HOAN_TAT
+  HUY
+  DANH_DAU_VANG_MAT
+  KHACH_PHAN_HOI
+}
+
+enum TrangThaiHoSoDieuTri {
+  DANG_GHI_NHAN
+  HOAN_THANH
+}
+
+enum HinhThucThanhToan {
+  TIEN_MAT
+  CHUYEN_KHOAN
+}
+
+enum TrangThaiThanhToan {
+  CHUA_THANH_TOAN
+  DA_THANH_TOAN
+}
+
+enum LoaiEmail {
+  XAC_NHAN_LICH
+  NHAC_LICH_24H
+}
+
+enum TrangThaiEmail {
+  DANG_GUI
+  THANH_CONG
+  THAT_BAI
+}
+
+enum VaiTroTinNhan {
+  NGUOI_DUNG
+  TRO_LY
+  HE_THONG
+}
+
+// ==========================================
+// M1: TÀI KHOẢN, PHÂN QUYỀN, DỊCH VỤ & GIÁ
+// ==========================================
+
+model TaiKhoan {
+  id          String            @id @default(cuid())
+  tenDangNhap String            @unique
+  email       String?           @unique // [GIẢ ĐỊNH] Hỗ trợ đăng nhập bằng email hoặc tên đăng nhập
+  matKhauHash String
+  hoTen       String
+  vaiTro      VaiTro
+  trangThai   TrangThaiTaiKhoan @default(HOAT_DONG)
+  ngayTao     DateTime          @default(now())
+  ngayCapNhat DateTime          @updatedAt
+
+  bacSi                 BacSi?
+  yeuCauNghiDaDuyet     YeuCauNghi[]    @relation("NguoiDuyetNghi")
+  lichHenDaTao          LichHen[]       @relation("NguoiTaoLich")
+  lichSuThaoTacLichHen  LichSuLichHen[] @relation("NguoiThaoTacLich")
+  hoSoDieuTriDaTao      HoSoDieuTri[]   @relation("NguoiTaoHoSo")
+  thanhToanDaGhiNhan    ThanhToan[]     @relation("NguoiGhiNhanThanhToan")
+}
+
+model DichVu {
+  id            String          @id @default(cuid())
+  maDichVu      String          @unique // Tự sinh, VD: DV001 (D-04)
+  tenDichVu     String
+  moTa          String?
+  thoiLuongPhut Int             // Bội số dương của 30 phút (BR-03)
+  loaiGia       LoaiGia
+  donGiaCoDinh  Int?            // VND, bắt buộc nếu loaiGia = CO_DINH
+  giaToiThieu   Int?            // VND, bắt buộc nếu loaiGia = KHOANG_GIA
+  giaToiDa      Int?            // VND, bắt buộc nếu loaiGia = KHOANG_GIA
+  trangThai     TrangThaiDichVu @default(DANG_CUNG_CAP) // Không xóa cứng (D-05, BR-21)
+  ngayTao       DateTime        @default(now())
+  ngayCapNhat   DateTime        @updatedAt
+
+  bacSiDichVu       BacSiDichVu[]
+  lichHenDuKien     LichHen[]           @relation("DichVuDuKien")
+  dichVuDaThucHien  DichVuDaThucHien[]
+}
+
+// ==========================================
+// M2: BÁC SĨ, CA LÀM & YÊU CẦU NGHỈ
+// ==========================================
+
+model BacSi {
+  id          String         @id @default(cuid())
+  maBacSi     String         @unique // [GIẢ ĐỊNH] VD: BS001
+  taiKhoanId  String?        @unique
+  hoTen       String
+  soDienThoai String
+  chuyenMon   String?
+  trangThai   TrangThaiBacSi @default(DANG_LAM_VIEC) // Không xóa cứng (BR-08)
+  ngayTao     DateTime       @default(now())
+  ngayCapNhat DateTime       @updatedAt
+
+  taiKhoan    TaiKhoan?     @relation(fields: [taiKhoanId], references: [id], onDelete: SetNull)
+  dichVuGan   BacSiDichVu[]
+  caLamViec   CaLamViec[]
+  yeuCauNghi  YeuCauNghi[]
+  lichHen     LichHen[]
+  hoSoDieuTri HoSoDieuTri[]
+}
+
+model BacSiDichVu {
+  bacSiId      String
+  dichVuId     String
+  ngayPhanCong DateTime @default(now())
+
+  bacSi  BacSi  @relation(fields: [bacSiId], references: [id], onDelete: Restrict)
+  dichVu DichVu @relation(fields: [dichVuId], references: [id], onDelete: Restrict)
+
+  @@id([bacSiId, dichVuId])
+}
+
+model CaLamViec {
+  id           String    @id @default(cuid())
+  bacSiId      String
+  thuTrongTuan Int?      // 1 (Thứ Hai) -> 6 (Thứ Bảy), nằm trong 08:00-12:00 hoặc 13:30-17:00 (BR-01)
+  ngayCuThe    DateTime? @db.Date // [GIẢ ĐỊNH] Hỗ trợ thêm ca ngoại lệ theo ngày cụ thể nếu cần
+  gioBatDau    String    // "HH:mm"
+  gioKetThuc   String    // "HH:mm"
+  dangHoatDong Boolean   @default(true)
+  ngayTao      DateTime  @default(now())
+  ngayCapNhat  DateTime  @updatedAt
+
+  bacSi BacSi @relation(fields: [bacSiId], references: [id], onDelete: Restrict)
+
+  @@index([bacSiId, thuTrongTuan])
+  @@index([bacSiId, ngayCuThe])
+}
+
+model YeuCauNghi {
+  id            String              @id @default(cuid())
+  bacSiId       String
+  ngayNghi      DateTime            @db.Date
+  phamVi        PhamViNghi
+  gioBatDau     String?             // Bắt buộc khi phamVi = THEO_KHUNG_GIO
+  gioKetThuc    String?             // Bắt buộc khi phamVi = THEO_KHUNG_GIO
+  lyDo          String?
+  trangThai     TrangThaiYeuCauNghi @default(CHO_DUYET) // BR-17
+  ghiChuDuyet   String?
+  nguoiDuyetId  String?
+  thoiGianDuyet DateTime?
+  ngayTao       DateTime            @default(now())
+  ngayCapNhat   DateTime            @updatedAt
+
+  bacSi      BacSi     @relation(fields: [bacSiId], references: [id], onDelete: Restrict)
+  nguoiDuyet TaiKhoan? @relation("NguoiDuyetNghi", fields: [nguoiDuyetId], references: [id], onDelete: SetNull)
+
+  @@index([bacSiId, ngayNghi, trangThai])
+}
+
+// ==========================================
+// M3: BỆNH NHÂN, LỊCH HẸN, LỊCH SỬ & EMAIL
+// ==========================================
+
+model BenhNhan {
+  id          String    @id @default(cuid())
+  maBenhNhan  String    @unique // [GIẢ ĐỊNH] VD: BN0001
+  hoTen       String
+  soDienThoai String    @unique // 10 số, dùng nhận diện khách cũ và 4 số cuối tra cứu (BR-19)
+  email       String    // Bắt buộc theo REQ-06
+  ngaySinh    DateTime? @db.Date
+  diaChi      String?
+  ghiChu      String?
+  ngayTao     DateTime  @default(now())
+  ngayCapNhat DateTime  @updatedAt
+
+  lichHen     LichHen[]
+  hoSoDieuTri HoSoDieuTri[]
+  thanhToan   ThanhToan[]
+  phienChat   PhienChat[]
+}
+
+model LichHen {
+  id                   String           @id @default(cuid())
+  maLich               String           @unique // VD: DC-261225-001
+  benhNhanId           String
+  bacSiId              String
+  dichVuDuKienId       String
+  ngayHen              DateTime         @db.Date
+  gioBatDau            String           // "HH:mm"
+  gioKetThuc           String           // "HH:mm"
+  kenhDat              KenhDatLich
+  trangThai            TrangThaiLichHen @default(CHO_XAC_NHAN)
+  khachXacNhanSeDen    Boolean          @default(false) // Phản hồi từ /tra-cuu (US-M3-04)
+  thoiGianKhachXacNhan DateTime?
+  lyDoHuy              String?          // Bắt buộc khi trangThai = DA_HUY (BR-16)
+  ghiChu               String?
+  nguoiTaoId           String?
+  ngayTao              DateTime         @default(now())
+  ngayCapNhat          DateTime         @updatedAt
+
+  benhNhan     BenhNhan        @relation(fields: [benhNhanId], references: [id], onDelete: Restrict)
+  bacSi        BacSi           @relation(fields: [bacSiId], references: [id], onDelete: Restrict)
+  dichVuDuKien DichVu          @relation("DichVuDuKien", fields: [dichVuDuKienId], references: [id], onDelete: Restrict)
+  nguoiTao     TaiKhoan?       @relation("NguoiTaoLich", fields: [nguoiTaoId], references: [id], onDelete: SetNull)
+  lichSu       LichSuLichHen[]
+  logEmail     LogEmail[]
+  hoSoDieuTri  HoSoDieuTri?
+  thanhToan    ThanhToan?
+
+  @@index([bacSiId, ngayHen, trangThai])
+  @@index([benhNhanId])
+}
+
+model LichSuLichHen {
+  id              String            @id @default(cuid())
+  lichHenId       String
+  hanhDong        HanhDongLichHen
+  trangThaiCu     TrangThaiLichHen?
+  trangThaiMoi    TrangThaiLichHen
+  ngayCu          DateTime?         @db.Date
+  gioBatDauCu     String?
+  gioKetThucCu    String?
+  ngayMoi         DateTime?         @db.Date
+  gioBatDauMoi    String?
+  gioKetThucMoi   String?
+  lyDo            String?           // Lưu lý do khi hủy (BR-12, BR-16)
+  nguoiThaoTacId  String?
+  thoiGianThaoTac DateTime          @default(now())
+
+  lichHen      LichHen   @relation(fields: [lichHenId], references: [id], onDelete: Cascade)
+  nguoiThaoTac TaiKhoan? @relation("NguoiThaoTacLich", fields: [nguoiThaoTacId], references: [id], onDelete: SetNull)
+
+  @@index([lichHenId, thoiGianThaoTac])
+}
+
+model LogEmail {
+  id             String         @id @default(cuid())
+  lichHenId      String
+  nguoiNhanEmail String
+  tieuDe         String
+  loaiEmail      LoaiEmail
+  trangThai      TrangThaiEmail @default(DANG_GUI)
+  loiChiTiet     String?
+  soLanThu       Int            @default(1)
+  thoiGianGui    DateTime       @default(now())
+
+  lichHen LichHen @relation(fields: [lichHenId], references: [id], onDelete: Cascade)
+
+  @@index([lichHenId, loaiEmail])
+}
+
+// ==========================================
+// M4: HỒ SƠ ĐIỀU TRỊ & GHI NHẬN THANH TOÁN
+// ==========================================
+
+model HoSoDieuTri {
+  id             String               @id @default(cuid())
+  maHoSo         String               @unique // [GIẢ ĐỊNH] VD: HS-261225-001
+  lichHenId      String               @unique // Mỗi lịch hẹn tối đa 1 hồ sơ điều trị
+  benhNhanId     String
+  bacSiId        String
+  nguoiTaoId     String               // Tài khoản bác sĩ ghi nhận
+  chanDoan       String               // Nhận định lâm sàng của bác sĩ
+  noiDungDieuTri String               // Mô tả thủ thuật/điều trị thực tế
+  danDo          String?              // Dặn dò sau khám
+  trangThai      TrangThaiHoSoDieuTri @default(DANG_GHI_NHAN) // Tách riêng với LichHen.trangThai (REQ-13)
+  tongTienChot   Int                  @default(0) // Tổng thành tiền VND của DichVuDaThucHien
+  ngayTao        DateTime             @default(now())
+  ngayCapNhat    DateTime             @updatedAt
+
+  lichHen          LichHen            @relation(fields: [lichHenId], references: [id], onDelete: Restrict)
+  benhNhan         BenhNhan           @relation(fields: [benhNhanId], references: [id], onDelete: Restrict)
+  bacSi            BacSi              @relation(fields: [bacSiId], references: [id], onDelete: Restrict)
+  nguoiTao         TaiKhoan           @relation("NguoiTaoHoSo", fields: [nguoiTaoId], references: [id], onDelete: Restrict)
+  dichVuDaThucHien DichVuDaThucHien[]
+  thanhToan        ThanhToan?
+
+  @@index([benhNhanId])
+  @@index([bacSiId, ngayTao])
+}
+
+model DichVuDaThucHien {
+  id                   String  @id @default(cuid())
+  hoSoDieuTriId        String
+  dichVuId             String
+  tenDichVuTaiThoiDiem String  // Lưu snapshot tên dịch vụ tại thời điểm ghi nhận
+  soLuong              Int     @default(1)
+  donGiaTaiThoiDiem    Int     // VND chốt tại thời điểm ghi nhận; không đổi khi bảng giá đổi (BR-14, BR-21)
+  thanhTien            Int     // soLuong * donGiaTaiThoiDiem
+  ghiChu               String? // VD: Răng số 36
+
+  hoSoDieuTri HoSoDieuTri @relation(fields: [hoSoDieuTriId], references: [id], onDelete: Cascade)
+  dichVu      DichVu      @relation(fields: [dichVuId], references: [id], onDelete: Restrict)
+
+  @@index([hoSoDieuTriId])
+  @@index([dichVuId])
+}
+
+// Hệ thống CHỈ GHI NHẬN khoản đã thu bên ngoài, KHÔNG xử lý giao dịch trực tuyến
+model ThanhToan {
+  id              String             @id @default(cuid())
+  maGhiNhan       String             @unique // [GIẢ ĐỊNH] VD: TT-261225-001
+  hoSoDieuTriId   String             @unique // Chống ghi nhận thanh toán 2 lần cho cùng hồ sơ
+  lichHenId       String             @unique
+  benhNhanId      String
+  soTien          Int                // VND đã thu bên ngoài, chốt từ HoSoDieuTri.tongTienChot (BR-21)
+  hinhThuc        HinhThucThanhToan
+  trangThai       TrangThaiThanhToan @default(DA_THANH_TOAN) // Tách riêng với LichHen & HoSoDieuTri (REQ-13)
+  nguoiGhiNhanId  String
+  thoiGianGhiNhan DateTime           @default(now())
+  ghiChu          String?
+
+  hoSoDieuTri  HoSoDieuTri @relation(fields: [hoSoDieuTriId], references: [id], onDelete: Restrict)
+  lichHen      LichHen     @relation(fields: [lichHenId], references: [id], onDelete: Restrict)
+  benhNhan     BenhNhan    @relation(fields: [benhNhanId], references: [id], onDelete: Restrict)
+  nguoiGhiNhan TaiKhoan    @relation("NguoiGhiNhanThanhToan", fields: [nguoiGhiNhanId], references: [id], onDelete: Restrict)
+
+  @@index([benhNhanId])
+  @@index([thoiGianGhiNhan])
+}
+
+// ==========================================
+// M5: HỘI THOẠI CHATBOT (CÂN NHẮC LƯU)
+// ==========================================
+
+// [GIẢ ĐỊNH] Lưu phiên chat ẩn danh phục vụ ngữ cảnh nhiều lượt, chuyển lễ tân và kiểm thử AI; không đưa hồ sơ điều trị vào prompt/chat
+model PhienChat {
+  id            String        @id @default(cuid())
+  maPhien       String        @unique
+  benhNhanId    String?
+  daChuyenLeTan Boolean       @default(false)
+  ngayTao       DateTime      @default(now())
+  ngayCapNhat   DateTime      @updatedAt
+
+  benhNhan BenhNhan?     @relation(fields: [benhNhanId], references: [id], onDelete: SetNull)
+  tinNhan  TinNhanChat[]
+}
+
+model TinNhanChat {
+  id          String        @id @default(cuid())
+  phienChatId String
+  vaiTro      VaiTroTinNhan
+  noiDung     String
+  yDinh       String?       // VD: HOI_GIA, DAT_LICH, TRA_CUU, CHAN_DOAN_TU_CHOI
+  ngayTao     DateTime      @default(now())
+
+  phienChat PhienChat @relation(fields: [phienChatId], references: [id], onDelete: Cascade)
+
+  @@index([phienChatId, ngayTao])
+}
