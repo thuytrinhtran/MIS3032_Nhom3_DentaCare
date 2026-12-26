@@ -1,0 +1,38 @@
+﻿STT,Module,Mục trong tài liệu,Phương thức,Đường dẫn,Chức năng,Công dụng và mục đích,Vai trò theo tài liệu
+1,M1,2.1,POST,/api/auth/dang-nhap,Đăng nhập,Xác minh tài khoản và tạo phiên đăng nhập để người dùng truy cập đúng vai trò.,Công khai
+2,M1,2.2,POST,/api/auth/dang-xuat,Đăng xuất,Kết thúc phiên đăng nhập để người dùng rời hệ thống.,Đã đăng nhập
+3,M1,2.3,GET,/api/auth/toi,Xem tài khoản hiện tại,Lấy thông tin người đang đăng nhập để hiển thị và xác định vai trò.,"Đã đăng nhập (QUAN_TRI_VIEN, LE_TAN, BAC_SI, BENH_NHAN)"
+4,M1,2.4,GET,/api/tai-khoan,Xem danh sách tài khoản,Giúp quản trị viên tra cứu và quản lý tài khoản nhân viên.,QUAN_TRI_VIEN
+5,M1,2.5,POST,/api/tai-khoan,Tạo tài khoản,Thêm tài khoản và cấp vai trò cho người dùng nội bộ.,QUAN_TRI_VIEN
+6,M1,2.6,PATCH,/api/tai-khoan/[id],Cập nhật tài khoản,"Thay đổi thông tin, vai trò hoặc trạng thái tài khoản theo quyền quản trị.",QUAN_TRI_VIEN
+7,M1,2.7,GET,/api/dich-vu,Xem danh mục dịch vụ,"Cung cấp thông tin dịch vụ và bảng giá cho giao diện, khách hàng và chatbot.","Công khai (khách, chatbot M5, nhân viên)"
+8,M1,2.8,POST,/api/dich-vu,Thêm dịch vụ,Tạo dịch vụ mới cùng thông tin giá và thời lượng.,QUAN_TRI_VIEN
+9,M1,2.9,PATCH,/api/dich-vu/[id],Cập nhật dịch vụ,"Điều chỉnh thông tin, bảng giá hoặc trạng thái cung cấp dịch vụ.",QUAN_TRI_VIEN
+10,M2,3.1,GET,/api/bac-si,Xem danh sách bác sĩ,"Tra cứu bác sĩ và dịch vụ được phân công để phục vụ quản lý, đặt lịch.",Công khai (khi truyền chiDangLamViec=true cho đặt lịch/chatbot) hoặc đã đăng nhập
+11,M2,3.2,POST,/api/bac-si,Thêm bác sĩ,Tạo hồ sơ bác sĩ mới cho phòng khám.,QUAN_TRI_VIEN
+12,M2,3.3,PATCH,/api/bac-si/[id],Cập nhật bác sĩ,"Thay đổi thông tin, phân công hoặc trạng thái hoạt động của bác sĩ.",QUAN_TRI_VIEN
+13,M2,3.4,GET,/api/ca-lam-viec,Xem ca làm việc,"Tra cứu ca làm theo bác sĩ hoặc thời gian, giới hạn theo quyền.","QUAN_TRI_VIEN, LE_TAN, BAC_SI (riêng BAC_SI chỉ xem được ca của chính mình theo BR-18)"
+14,M2,3.5,POST,/api/ca-lam-viec,Tạo ca làm việc,Thiết lập lịch làm việc và kiểm tra các xung đột liên quan.,QUAN_TRI_VIEN
+15,M2,3.6,PATCH,/api/ca-lam-viec/[id],Cập nhật ca làm việc,Điều chỉnh ca và xem xét các lịch hẹn bị ảnh hưởng.,QUAN_TRI_VIEN
+16,M2,3.7,GET,/api/gio-trong,Tra cứu giờ trống,"Tìm khung giờ phù hợp với bác sĩ, dịch vụ, thời lượng và lịch hiện có.","Công khai (trang đặt lịch, lễ tân, chatbot M5)"
+17,M2,3.8,GET,/api/yeu-cau-nghi,Xem yêu cầu nghỉ,Theo dõi yêu cầu nghỉ và trạng thái duyệt theo quyền.,"QUAN_TRI_VIEN, BAC_SI (BAC_SI chỉ xem của chính mình theo BR-18)"
+18,M2,3.9,POST,/api/yeu-cau-nghi,Gửi yêu cầu nghỉ,Cho bác sĩ gửi đề nghị nghỉ cả ngày hoặc theo khung giờ.,BAC_SI
+19,M2,3.10,PATCH,/api/yeu-cau-nghi/[id],Xử lý yêu cầu nghỉ,Cho quản trị viên duyệt hoặc từ chối và xem lịch hẹn bị ảnh hưởng.,QUAN_TRI_VIEN
+20,M3,4.1,GET,/api/benh-nhan/tra-cuu-sdt,Tra cứu bệnh nhân bằng số điện thoại,Giúp lễ tân tìm bệnh nhân cũ để tiếp nhận và tạo lịch.,"LE_TAN, QUAN_TRI_VIEN"
+21,M3,4.2,GET,/api/lich-hen,Xem danh sách lịch hẹn,Tra cứu và lọc lịch hẹn của phòng khám theo phạm vi quyền.,"QUAN_TRI_VIEN, LE_TAN, BAC_SI (BAC_SI chỉ xem lịch của chính mình theo BR-18; truyền bacSiId của bác sĩ khác trả 403)"
+22,M3,4.3,POST,/api/lich-hen,Tạo lịch hẹn,"Tiếp nhận thông tin bệnh nhân, dịch vụ, bác sĩ và giờ khám để tạo lịch.","Công khai (TRANG_DAT_LICH, CHATBOT) hoặc LE_TAN / QUAN_TRI_VIEN (LE_TAN, VANG_LAI)"
+23,M3,4.4,GET,/api/lich-hen/[id],Xem chi tiết lịch hẹn,Lấy thông tin một lịch hẹn cụ thể phục vụ tiếp nhận và theo dõi.,"QUAN_TRI_VIEN, LE_TAN, BAC_SI (chỉ lịch của chính mình, BR-18)"
+24,M3,4.5,PATCH,/api/lich-hen/[id],Cập nhật lịch hẹn,"Thực hiện xác nhận, đổi lịch, cập nhật lượt khám, hủy hoặc đánh dấu vắng mặt theo quyền.","LE_TAN, QUAN_TRI_VIEN; BAC_SI chỉ được chuyển DA_DEN → DANG_KHAM → HOAN_TAT cho lịch của chính mình"
+25,M3,4.6,POST,/api/lich-hen/tra-cuu,Khách tra cứu lịch hẹn,Cho khách tìm lịch bằng mã lịch và bốn số cuối điện thoại.,Công khai (/tra-cuu)
+26,M3,4.7,POST,/api/lich-hen/tra-cuu/xac-nhan,Khách phản hồi xác nhận sẽ đến,Ghi nhận phản hồi của khách sau khi cung cấp thông tin tra cứu phù hợp.,Công khai (/tra-cuu)
+27,M3,4.8,POST,/api/nhac-lich/gui-ngay-mai,Gửi email nhắc lịch ngày mai,Hỗ trợ nhắc các lịch đã xác nhận và theo dõi kết quả gửi.,"LE_TAN, QUAN_TRI_VIEN (hoặc cron nội bộ kèm x-cron-secret)"
+28,M3,4.9,GET,/api/log-email,Xem nhật ký email,Tra cứu thông báo đã gửi và các trường hợp gửi lỗi.,"LE_TAN, QUAN_TRI_VIEN"
+29,M3,4.9,POST,/api/log-email/[id]/gui-lai,Gửi lại email lỗi,Cho nhân viên thử gửi lại thông báo đã thất bại.,"LE_TAN, QUAN_TRI_VIEN"
+30,M4,5.1,GET,/api/m4/luot-kham,Xem danh sách lượt khám M4,"Lọc lượt khám, hồ sơ và thanh toán theo ngày, bác sĩ, trạng thái và quyền.","BAC_SI (chỉ lượt khám của chính mình, BR-18), LE_TAN, QUAN_TRI_VIEN"
+31,M4,5.2,GET,/api/ho-so-dieu-tri/[lichHenId],Xem hồ sơ theo lịch hẹn,"Lấy thông tin lượt khám, hồ sơ điều trị và khoản thanh toán liên quan.","BAC_SI (chỉ lịch hẹn của chính mình, BR-18), LE_TAN, QUAN_TRI_VIEN"
+32,M4,5.3,POST,/api/ho-so-dieu-tri,Tạo hồ sơ điều trị,"Bác sĩ ghi chẩn đoán, nội dung điều trị và các dịch vụ thực tế.",BAC_SI (được phân công đúng lichHenId)
+33,M4,5.4,PATCH,/api/ho-so-dieu-tri/[id],Cập nhật hồ sơ điều trị,Bác sĩ sửa hồ sơ thuộc phạm vi phụ trách và cập nhật chi phí khi được phép.,BAC_SI (sở hữu hồ sơ)
+34,M4,5.5,GET,/api/thanh-toan,Xem danh sách thanh toán,"Tra cứu các phiếu ghi nhận khoản thu theo thời gian, hình thức và quyền.","LE_TAN, QUAN_TRI_VIEN, BAC_SI (chỉ xem khoản liên quan lịch hẹn của chính mình theo BR-18)"
+35,M4,5.6,POST,/api/thanh-toan,Ghi nhận thanh toán,"Lưu khoản đã thu tại quầy, hình thức, người ghi nhận và thời gian, hạn chế ghi trùng.","LE_TAN, QUAN_TRI_VIEN (BAC_SI bị từ chối 403)"
+36,M5,6.1,POST,/api/chatbot/hoi,Gửi câu hỏi cho chatbot,"Tiếp nhận câu hỏi để hỗ trợ đặt lịch, tra cứu giá và chuyển lễ tân khi cần.",Công khai
+37,M5,6.2,GET,/api/chatbot/phien/[maPhien],Xem phiên chatbot,Lấy nội dung một phiên hội thoại theo phạm vi quyền được mô tả.,Công khai (đúng maPhien phiên hiện tại) hoặc LE_TAN / QUAN_TRI_VIEN (xem các phiên daChuyenLeTan = true)
